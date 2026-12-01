@@ -1,0 +1,738 @@
+(function () {
+  const data = window.CAMPAIGN_DATA;
+  if (!data) {
+    document.querySelector(".main-content").innerHTML =
+      '<div class="card card-gold"><h2 class="card-title">Missing Campaign Data</h2><p>Run <code>scripts/build_campaign_site.ps1</code> to generate <code>site/data/campaign_data.js</code>.</p></div>';
+    return;
+  }
+
+  const state = {
+    tab: "dispatch",
+    chronicleView: "timeline",
+    questFilter: "all",
+    npcFilter: "all",
+    npcSearch: ""
+  };
+
+  const SKILL_CHECKS = {
+    ACROBATICS: "Check Box8",
+    "ANIMAL HANDLING": "Check Box15",
+    ARCANA: "Check Box24",
+    ATHLETICS: "Check Box19",
+    DECEPTION: "Check Box5",
+    HISTORY: "Check Box20",
+    INSIGHT: "Check Box13",
+    INTIMIDATE: "Check Box4",
+    INVESTIGATION: "Check Box21",
+    MEDICINE: "Check Box12",
+    NATURE: "Check Box22",
+    PERCEPTION: "Check Box14",
+    PERFORMANCE: "Check Box3",
+    PERSUASION: "Check Box2",
+    RELIGION: "Check Box23",
+    "SLEIGHT OF HAND": "Check Box9",
+    STEALTH: "Check Box10",
+    SURVIVAL: "Check Box16"
+  };
+
+  const SAVE_CHECKS = {
+    STR: "Check Box18",
+    DEX: "Check Box11",
+    CON: "Check Box7",
+    INT: "Check Box25",
+    WIS: "Check Box17",
+    CHA: "Check Box6"
+  };
+
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function formatMd(str) {
+    let s = escapeHtml(str);
+    s = s.replace(/\*\*\*(.+?)\*\*\*/g, '<strong class="md-bold"><em class="md-italic">$1</em></strong>');
+    s = s.replace(/\*\*(.+?)\*\*/g, '<strong class="md-bold">$1</strong>');
+    s = s.replace(/\*(.+?)\*/g, '<em class="md-italic">$1</em>');
+    s = s.replace(/`([^`]+)`/g, '<code class="md-code">$1</code>');
+    return s;
+  }
+
+  function stripMd(str) {
+    return String(str || "").replace(/[*_`]/g, "");
+  }
+
+  function renderBullets(items) {
+    if (!items || !items.length) return "";
+    return (
+      '<ul class="bullet-list">' +
+      items
+        .map((item) => {
+          const head = item.label
+            ? `<strong>${escapeHtml(stripMd(item.label))}:</strong> `
+            : "";
+          const body = item.label ? formatMd(item.text) : formatMd(item.raw || item.text);
+          const sub =
+            item.subitems && item.subitems.length
+              ? '<ul class="bullet-list" style="margin-top:6px;">' +
+                item.subitems.map((subItem) => `<li>${formatMd(subItem)}</li>`).join("") +
+                "</ul>"
+              : "";
+          return `<li>${head}${body}${sub}</li>`;
+        })
+        .join("") +
+      "</ul>"
+    );
+  }
+
+  function initHeader() {
+    const meta = data.overview.meta || {};
+    document.getElementById("header-system").textContent = meta.system || "D&D 2024";
+    document.getElementById("badge-location").textContent = meta.current_location || "Shadowdale";
+    document.getElementById("badge-level").textContent = `Level ${meta.party_level || 3}`;
+    document.getElementById("footer-updated").textContent = `Last compiled: ${data.generated_at || ""}`;
+  }
+
+  function bindNav() {
+    const tabs = document.querySelectorAll(".nav-tab");
+    tabs.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.tab = btn.dataset.tab;
+        tabs.forEach((b) => b.classList.toggle("active", b === btn));
+        document.querySelectorAll(".tab-panel").forEach((p) => {
+          p.classList.toggle("active", p.id === `tab-${state.tab}`);
+        });
+      });
+    });
+  }
+
+  function renderDispatch() {
+    const meta = data.overview.meta || {};
+    const renown = Number(meta.dalelands_renown || 0);
+    const milestone = Number(meta.renown_next_milestone || 6);
+    const renownPct = Math.min(100, Math.round((renown / milestone) * 100));
+
+    const debtTotal = 500;
+    const netWorth = 394;
+    const debtPct = Math.min(100, Math.round((netWorth / debtTotal) * 100));
+
+    const decisionParts = String(meta.next_session_decision || "").split(/\s+OR\s+/i);
+    const opt1 = decisionParts[0] || "Visit Kara Solwood at the Tower of Ashaba";
+    const opt2 = decisionParts[1] || "Depart with Adanar's acolyte for Lake Melisha";
+
+    const latestChron = (data.overview.chronology || []).slice(-1)[0];
+    const activeBuff = (data.party.buffs || []).find((b) => /active/i.test(b.Status || ""));
+
+    const el = document.getElementById("tab-dispatch");
+    el.innerHTML = `
+      <div class="stack-md">
+        <div class="secrecy-banner">
+          <div class="secrecy-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+              <line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+            </svg>
+          </div>
+          <div>
+            <strong>Active Secrecy Protocol (Fini's Order):</strong> Never mention <strong>Myth Drannor</strong> to a single soul in Shadowdale or the Dales. Maintain the cover story of Thorfin and Jin's travels.
+          </div>
+        </div>
+
+        <div class="grid-4">
+          <div class="stat-card">
+            <div class="stat-label">Dalelands Renown</div>
+            <div class="stat-value">${renown} / ${milestone}</div>
+            <div class="progress-wrap">
+              <div class="progress-track"><div class="progress-fill" style="width:${renownPct}%"></div></div>
+            </div>
+            <div class="stat-hint">${escapeHtml(meta.renown_milestone_reward || "Milestone reward")}</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-label">Alton's Net Worth</div>
+            <div class="stat-value">${netWorth} gp</div>
+            <div class="progress-wrap">
+              <div class="progress-track"><div class="progress-fill emerald" style="width:${debtPct}%"></div></div>
+            </div>
+            <div class="stat-hint">194 gp coin + 200 gp Ruby (${debtTotal - netWorth} gp from 500 gp goal)</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-label">Quests &amp; Leads</div>
+            <div class="stat-value">${(data.quests.active || []).length} Active</div>
+            <div class="stat-hint">${(data.quests.leads || []).length} Pending Leads &bull; ${(data.quests.completed || []).length} Completed</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-label">Active Blessing</div>
+            <div class="stat-value" style="font-size:1.25rem;">+1d6 Saves</div>
+            <div class="stat-hint">${activeBuff ? formatMd(activeBuff["Effect Name"]) : "Adanar's Blessing"}</div>
+          </div>
+        </div>
+
+        <div class="card card-gold">
+          <div class="section-head" style="margin-bottom:14px;">
+            <div>
+              <h2 class="card-title" style="margin-bottom:2px;">Next Session Crossroads</h2>
+              <p class="section-sub">Returned to Shadowdale from Shallain Freehold &mdash; choose your next move</p>
+            </div>
+            <span class="badge badge-gold">Decision Point</span>
+          </div>
+          <div class="crossroads-box">
+            <div class="choice-option">
+              <span class="badge badge-arcane">Diplomacy &amp; Renown</span>
+              <h4>${escapeHtml(opt1)}</h4>
+              <p>Use Unanda's introduction and your 4 Renown from saving Shallain Freehold to earn referrals across neighboring Dales and push toward 6 Renown discounts.</p>
+            </div>
+            <div class="crossroads-or">OR</div>
+            <div class="choice-option">
+              <span class="badge badge-emerald">Alchemical Expedition</span>
+              <h4>${escapeHtml(opt2)}</h4>
+              <p>Escort Adanar's acolyte through the tricky forest to gather venomous ingredients for <em>Natloom</em> &mdash; avoiding the deadly Tower of Gothyl nearby.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3 class="card-title">Latest Session Highlight</h3>
+            ${
+              latestChron
+                ? `<div style="margin-bottom:8px;"><span class="badge badge-gold">Chapter ${latestChron.step}</span> <strong style="color:var(--text-primary);margin-left:6px;">${escapeHtml(latestChron.title)}</strong></div>
+                   <p class="timeline-body">${formatMd(latestChron.summary)}</p>`
+                : ""
+            }
+            <div style="margin-top:14px;">
+              <button class="btn" data-jump-tab="chronicle">Read Full Chronicle &rarr;</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title">Status Snapshot</h3>
+            ${renderBullets(data.overview.snapshot)}
+            <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn" data-jump-tab="party">Party &amp; Sheets</button>
+              <button class="btn btn-muted" data-jump-tab="quests">Open Quest Board</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    el.querySelectorAll("[data-jump-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.jumpTab;
+        const navBtn = document.querySelector(`.nav-tab[data-tab="${target}"]`);
+        if (navBtn) navBtn.click();
+      });
+    });
+  }
+
+  function renderChronicle() {
+    const el = document.getElementById("tab-chronicle");
+    const isTimeline = state.chronicleView === "timeline";
+    const chron = data.overview.chronology || [];
+    const paras = data.overview.narrative || [];
+
+    const timelineHtml = `
+      <div class="timeline">
+        ${chron
+          .map(
+            (item) => `
+          <div class="timeline-item">
+            <div class="timeline-num">${item.step}</div>
+            <h3 class="timeline-title">${escapeHtml(item.title)}</h3>
+            ${item.summary ? `<p class="timeline-body">${formatMd(item.summary)}</p>` : ""}
+            ${
+              item.details && item.details.length
+                ? `<ul class="bullet-list" style="margin-top:8px;">${item.details
+                    .map((d) => `<li>${formatMd(d)}</li>`)
+                    .join("")}</ul>`
+                : ""
+            }
+          </div>
+        `
+          )
+          .join("")}
+      </div>
+    `;
+
+    const narrativeHtml = `
+      <article class="narrative-book">
+        ${paras.map((p) => `<p>${formatMd(p)}</p>`).join("")}
+      </article>
+    `;
+
+    el.innerHTML = `
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Alton's Journal &amp; Chronicle</h2>
+          <p class="section-sub">From the Sembian border to Shadowdale and Shallain Freehold</p>
+        </div>
+        <div class="pill-group">
+          <button class="filter-pill ${isTimeline ? "active" : ""}" data-chron="timeline">Session Timeline (${chron.length})</button>
+          <button class="filter-pill ${!isTimeline ? "active" : ""}" data-chron="narrative">Grand Narrative Recap</button>
+        </div>
+      </div>
+      ${isTimeline ? timelineHtml : narrativeHtml}
+    `;
+
+    el.querySelectorAll("[data-chron]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.chronicleView = btn.dataset.chron;
+        renderChronicle();
+      });
+    });
+  }
+
+  function findSheetForMember(memberName) {
+    const lower = stripMd(memberName).toLowerCase();
+    if (lower.includes("alton")) {
+      return (data.sheets || []).find((s) => s.id.includes("alton"));
+    }
+    if (lower.includes("azrael")) {
+      return (data.sheets || []).find((s) => s.id.includes("azrael"));
+    }
+    if (lower.includes("jin")) {
+      return (data.sheets || []).find((s) => s.id.includes("jin") || s.id.includes("monk"));
+    }
+    return null;
+  }
+
+  function renderParty() {
+    const el = document.getElementById("tab-party");
+    const roster = data.party.roster || [];
+    const wealth = data.party.wealth || [];
+    const buffs = data.party.buffs || [];
+    const owl = data.references.owl_familiar;
+    const poisons = data.references.natloom_poisons || [];
+
+    const rosterCards = roster
+      .map((row) => {
+        const nameClean = stripMd(row.Name || "");
+        const sheet = findSheetForMember(nameClean);
+        let badgeHtml = `<span class="badge badge-gold">Lv ${escapeHtml(row.Level)}</span>`;
+        if (sheet && sheet.is_archive) {
+          badgeHtml = `<span class="badge badge-amber">Lv ${escapeHtml(row.Level)} (Sheet Lv 1)</span>`;
+        }
+        const btnHtml = sheet
+          ? `<button class="btn open-sheet-btn" data-sheet-id="${escapeHtml(sheet.id)}">View Character Sheet</button>`
+          : `<span class="badge badge-muted">Roster Notes Only</span>`;
+
+        return `
+          <div class="card card-gold party-card">
+            <div>
+              <div class="party-card-head">
+                <div>
+                  <h3 class="party-name">${escapeHtml(nameClean.split("(")[0].trim())}</h3>
+                  <p class="party-class">${escapeHtml(row["Class & Species"] || "")}</p>
+                </div>
+                ${badgeHtml}
+              </div>
+              <p class="party-notes" style="margin-top:12px;">${formatMd(row["Equipped Artifacts & Key Notes"] || "")}</p>
+            </div>
+            <div>${btnHtml}</div>
+          </div>
+        `;
+      })
+      .join("");
+
+    el.innerHTML = `
+      <div class="stack-md">
+        <div class="section-head" style="margin-bottom:0;">
+          <div>
+            <h2 class="section-title">Party Roster &amp; Character Sheets</h2>
+            <p class="section-sub">Click any linked hero to inspect their full D&amp;D 2024 sheet</p>
+          </div>
+        </div>
+
+        <div class="grid-4">${rosterCards}</div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3 class="card-title">Alton's Wealth &amp; Finances</h3>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Category</th><th>Item / Source</th><th>Value</th><th>Notes</th></tr></thead>
+                <tbody>
+                  ${wealth
+                    .map(
+                      (w) => `<tr>
+                      <td>${formatMd(w.Category)}</td>
+                      <td>${formatMd(w["Item / Source"])}</td>
+                      <td>${formatMd(w["Value (gp)"])}</td>
+                      <td>${formatMd(w.Notes)}</td>
+                    </tr>`
+                    )
+                    .join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title">Active Buffs &amp; Status Effects</h3>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Effect</th><th>Source</th><th>Mechanical Effect</th><th>Status</th></tr></thead>
+                <tbody>
+                  ${buffs
+                    .map((b) => {
+                      const isActive = /active/i.test(b.Status || "");
+                      const pillClass = isActive ? "badge-emerald" : "badge-muted";
+                      return `<tr>
+                        <td>${formatMd(b["Effect Name"])}</td>
+                        <td>${formatMd(b.Source)}</td>
+                        <td>${formatMd(b["Mechanical Effect"])}</td>
+                        <td><span class="badge ${pillClass}">${escapeHtml(stripMd(b.Status))}</span></td>
+                      </tr>`;
+                    })
+                    .join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3 class="card-title">Alton's Equipment &amp; Combat Quick-Ref</h3>
+            <h4 style="margin:0 0 8px;font-size:0.85rem;color:var(--gold);">Combat Mechanics</h4>
+            ${renderBullets(data.party.combat_quickref)}
+            <h4 style="margin:14px 0 8px;font-size:0.85rem;color:var(--gold);">Gear &amp; Supplies</h4>
+            ${renderBullets(data.party.gear)}
+            <h4 style="margin:14px 0 8px;font-size:0.85rem;color:var(--gold);">Spellbooks &amp; Consumables</h4>
+            ${renderBullets(data.party.tomes_consumables)}
+          </div>
+
+          <div class="stack-md">
+            <div class="card">
+              <div class="party-card-head" style="margin-bottom:8px;">
+                <h3 class="card-title" style="margin:0;">${escapeHtml(owl.name)}</h3>
+                <span class="badge badge-arcane">AC ${owl.ac} &bull; ${owl.hp} HP</span>
+              </div>
+              <p class="section-sub" style="margin-bottom:10px;">${escapeHtml(owl.speed)} &bull; ${escapeHtml(owl.senses)}</p>
+              <ul class="bullet-list">
+                ${owl.traits.map((t) => `<li>${formatMd(t)}</li>`).join("")}
+              </ul>
+            </div>
+
+            <div class="card">
+              <h3 class="card-title">Natloom Poison Recipes &amp; Shared Loot</h3>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+                ${poisons
+                  .map(
+                    (p) => `<span class="badge badge-crimson" title="${escapeHtml(p.status)}">${escapeHtml(p.name)}</span>`
+                  )
+                  .join("")}
+              </div>
+              ${renderBullets(data.party.shared_loot)}
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    el.querySelectorAll(".open-sheet-btn").forEach((btn) => {
+      btn.addEventListener("click", () => openSheetModal(btn.dataset.sheetId));
+    });
+  }
+
+  function renderQuests() {
+    const el = document.getElementById("tab-quests");
+    const active = data.quests.active || [];
+    const leads = data.quests.leads || [];
+    const completed = data.quests.completed || [];
+
+    const all = [...active, ...leads, ...completed];
+    const filtered =
+      state.questFilter === "all" ? all : all.filter((q) => q.category === state.questFilter);
+
+    const catBadge = {
+      active: '<span class="badge badge-emerald">Active Quest</span>',
+      lead: '<span class="badge badge-amber">Pending Lead</span>',
+      completed: '<span class="badge badge-muted">Completed</span>'
+    };
+
+    el.innerHTML = `
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Quest Board &amp; Leads</h2>
+          <p class="section-sub">Tracking Fini's secret mission, Shadowdale bounties, and regional leads</p>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <div class="pill-group">
+          <button class="filter-pill ${state.questFilter === "all" ? "active" : ""}" data-qf="all">All (${all.length})</button>
+          <button class="filter-pill ${state.questFilter === "active" ? "active" : ""}" data-qf="active">Active (${active.length})</button>
+          <button class="filter-pill ${state.questFilter === "lead" ? "active" : ""}" data-qf="lead">Pending Leads (${leads.length})</button>
+          <button class="filter-pill ${state.questFilter === "completed" ? "active" : ""}" data-qf="completed">Completed (${completed.length})</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        ${filtered
+          .map(
+            (q) => `
+          <div class="card ${q.category === "active" ? "card-gold" : ""}">
+            <div class="party-card-head" style="margin-bottom:12px;">
+              <h3 class="card-title" style="margin:0;">${formatMd(q.title)}</h3>
+              ${catBadge[q.category] || ""}
+            </div>
+            ${renderBullets(q.attributes)}
+          </div>
+        `
+          )
+          .join("")}
+      </div>
+    `;
+
+    el.querySelectorAll("[data-qf]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.questFilter = btn.dataset.qf;
+        renderQuests();
+      });
+    });
+  }
+
+  function renderWorld() {
+    const el = document.getElementById("tab-world");
+    const npcs = data.world.npcs || [];
+
+    const filteredNpcs = npcs.filter((n) => {
+      const nameStr = stripMd(n.NPC || "");
+      const roleStr = stripMd(n["Role & Location"] || "");
+      const allStr = (nameStr + " " + roleStr + " " + stripMd(n["Allegiance / Faction"] || "") + " " + stripMd(n["Key Notes & Relationship"] || "")).toLowerCase();
+
+      if (state.npcFilter === "Shadowdale" && !roleStr.toLowerCase().includes("shadowdale")) return false;
+      if (state.npcFilter === "Fallen" && !/deceased|perished/i.test(nameStr)) return false;
+      if (state.npcSearch && !allStr.includes(state.npcSearch.toLowerCase())) return false;
+      return true;
+    });
+
+    el.innerHTML = `
+      <div class="stack-md">
+        <div class="section-head" style="margin-bottom:0;">
+          <div>
+            <h2 class="section-title">World Atlas &amp; NPC Directory</h2>
+            <p class="section-sub">The 11 Dales, Shadowdale landmarks, and known contacts</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="controls-bar" style="margin-bottom:14px;">
+            <h3 class="card-title" style="margin:0;">NPC Directory (${filteredNpcs.length})</h3>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+              <div class="pill-group">
+                <button class="filter-pill ${state.npcFilter === "all" ? "active" : ""}" data-nf="all">All</button>
+                <button class="filter-pill ${state.npcFilter === "Shadowdale" ? "active" : ""}" data-nf="Shadowdale">Shadowdale</button>
+                <button class="filter-pill ${state.npcFilter === "Fallen" ? "active" : ""}" data-nf="Fallen">Fallen / Deceased</button>
+              </div>
+              <input id="npc-search-input" class="search-input" type="search" placeholder="Search NPCs, factions, clues..." value="${escapeHtml(state.npcSearch)}" />
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>NPC</th><th>Role &amp; Location</th><th>Allegiance</th><th>Key Notes &amp; Relationship</th></tr></thead>
+              <tbody>
+                ${
+                  filteredNpcs.length
+                    ? filteredNpcs
+                        .map((n) => {
+                          const isFallen = /deceased|perished/i.test(n.NPC || "");
+                          return `<tr>
+                            <td>${formatMd(n.NPC)} ${isFallen ? '<span class="badge badge-crimson" style="margin-left:4px;">Fallen</span>' : ""}</td>
+                            <td>${formatMd(n["Role & Location"])}</td>
+                            <td>${formatMd(n["Allegiance / Faction"])}</td>
+                            <td>${formatMd(n["Key Notes & Relationship"])}</td>
+                          </tr>`;
+                        })
+                        .join("")
+                    : '<tr><td colspan="4" style="text-align:center;color:var(--text-muted);padding:20px;">No NPCs match your filter.</td></tr>'
+                }
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3 class="card-title">Shadowdale Landmarks</h3>
+            ${renderBullets(data.world.shadowdale_landmarks)}
+          </div>
+          <div class="card">
+            <h3 class="card-title">Regional &amp; Hidden Locations</h3>
+            ${renderBullets(data.world.regional_locations)}
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">Regional Lore &amp; Factions</h3>
+          ${renderBullets(data.world.regional_lore)}
+        </div>
+      </div>
+    `;
+
+    el.querySelectorAll("[data-nf]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.npcFilter = btn.dataset.nf;
+        renderWorld();
+      });
+    });
+
+    const searchInput = document.getElementById("npc-search-input");
+    if (searchInput) {
+      searchInput.addEventListener("input", (e) => {
+        state.npcSearch = e.target.value;
+        const pos = e.target.selectionStart;
+        renderWorld();
+        const refreshed = document.getElementById("npc-search-input");
+        if (refreshed) {
+          refreshed.focus();
+          refreshed.setSelectionRange(pos, pos);
+        }
+      });
+    }
+  }
+
+  function openSheetModal(sheetId) {
+    const sheet = (data.sheets || []).find((s) => s.id === sheetId);
+    if (!sheet) return;
+
+    const f = sheet.data.fields || {};
+    const checked = new Set(sheet.data.checkedBoxes || []);
+    const modal = document.getElementById("sheet-modal");
+    const titleEl = document.getElementById("modal-char-name");
+    const metaEl = document.getElementById("modal-char-meta");
+    const bodyEl = document.getElementById("modal-body");
+
+    const displayName = f.Name || (sheet.id.includes("jin") ? "Jin (Monk Lv 1 Baseline)" : "Unnamed Hero");
+    titleEl.textContent = displayName;
+    metaEl.textContent = `Level ${f.Level || "?"} ${f.Species || ""} ${f.Class || ""} (${f.Subclass || "No Subclass"}) • ${f.Background || ""} Background`;
+
+    const abilities = ["STR", "DEX", "CON", "INT", "WIS", "CHA"].map((ab) => {
+      const saveVal = ab === "WIS" ? f["Text Field71"] : f[`${ab} SAVE`];
+      const isSaveProf = checked.has(SAVE_CHECKS[ab]);
+      return `
+        <div class="ability-box">
+          <div class="ab-label">${ab}</div>
+          <div class="ab-mod">${escapeHtml(f[`${ab} MOD`] || "+0")}</div>
+          <div class="ab-score">Score ${escapeHtml(f[`${ab} SCORE`] || "10")}</div>
+          <div class="ab-score" style="margin-top:4px;color:${isSaveProf ? "var(--gold-bright)" : "var(--text-muted)"};">
+            Save ${escapeHtml(saveVal || "+0")}${isSaveProf ? " ★" : ""}
+          </div>
+        </div>
+      `;
+    });
+
+    const weapons = [1, 2, 3]
+      .filter((i) => f[`NAME - WEAPON ${i}`])
+      .map(
+        (i) => `<tr>
+          <td><strong>${escapeHtml(f[`NAME - WEAPON ${i}`])}</strong></td>
+          <td>${escapeHtml(f[`BONUS/DC - WEAPON ${i}`] || "")}</td>
+          <td>${escapeHtml(f[`DAMAGE/TYPE - WEAPON ${i}`] || "")}</td>
+          <td>${escapeHtml(f[`NOTES - WEAPON ${i}`] || "")}</td>
+        </tr>`
+      )
+      .join("");
+
+    const spellKeys = ["", "0", "1", "2", "3", "4", "5"];
+    const spells = spellKeys
+      .filter((k) => f[`SPELL NAME${k}`])
+      .map(
+        (k) => `<tr>
+          <td><strong>${escapeHtml(f[`SPELL NAME${k}`])}</strong></td>
+          <td>${escapeHtml(f[`SPELL LEVEL${k}`] === "0" ? "Cantrip" : `Lv ${f[`SPELL LEVEL${k}`] || ""}`)}</td>
+          <td>${escapeHtml(f[`CASTING TIME${k}`] || "")}</td>
+          <td>${escapeHtml(f[`RANGE${k}`] || "")}</td>
+          <td>${escapeHtml(f[`SPELL NOTES${k}`] || "")}</td>
+        </tr>`
+      )
+      .join("");
+
+    const skillsHtml = Object.keys(SKILL_CHECKS)
+      .map((sk) => {
+        const prof = checked.has(SKILL_CHECKS[sk]);
+        return `<div class="skill-row ${prof ? "proficient" : ""}">
+          <span>${prof ? "● " : ""}${escapeHtml(sk)}</span>
+          <span>${escapeHtml(f[sk] || "+0")}</span>
+        </div>`;
+      })
+      .join("");
+
+    const archiveNotice = sheet.is_archive
+      ? `<div class="secrecy-banner" style="background:var(--amber-soft);border-color:rgba(251,191,36,0.35);color:#fde68a;">
+           <div><strong>Note:</strong> ${escapeHtml(sheet.note || "Archived Level 1 sheet.")}</div>
+         </div>`
+      : "";
+
+    bodyEl.innerHTML = `
+      ${archiveNotice}
+      <div class="grid-4">
+        <div class="stat-card"><div class="stat-label">Armor Class</div><div class="stat-value">${escapeHtml(f["Armor Class"] || "10")}</div></div>
+        <div class="stat-card"><div class="stat-label">Max HP</div><div class="stat-value">${escapeHtml(f["Max HP"] || "10")}</div><div class="stat-hint">Hit Dice: ${escapeHtml(f["Max HD"] || "")}</div></div>
+        <div class="stat-card"><div class="stat-label">Initiative</div><div class="stat-value">${escapeHtml(f.init || "+0")}</div><div class="stat-hint">Speed: ${escapeHtml(f.SPEED || "30 ft")}</div></div>
+        <div class="stat-card"><div class="stat-label">Passive Perc.</div><div class="stat-value">${escapeHtml(f["PASSIVE PERCEPTION"] || "10")}</div><div class="stat-hint">Prof Bonus: ${escapeHtml(f["PROF BONUS"] || "+2")}</div></div>
+      </div>
+
+      <div class="ability-grid">${abilities.join("")}</div>
+
+      ${
+        weapons
+          ? `<div class="card"><h3 class="card-title">Weapons &amp; Masteries</h3><div class="table-wrap"><table class="data-table"><thead><tr><th>Weapon</th><th>Hit</th><th>Damage</th><th>Mastery / Notes</th></tr></thead><tbody>${weapons}</tbody></table></div></div>`
+          : ""
+      }
+
+      ${
+        spells
+          ? `<div class="card"><h3 class="card-title">Spellcasting (${escapeHtml(f["SPELLCASTING ABILITY"] || "")} &bull; DC ${escapeHtml(f["SPELL SAVE DC"] || "")} &bull; Atk ${escapeHtml(f["SPELL ATTACK BONUS"] || "")} &bull; ${escapeHtml(f["LVL1 TOTAL"] || "0")} Lv1 Slots)</h3><div class="table-wrap"><table class="data-table"><thead><tr><th>Spell</th><th>Level</th><th>Time</th><th>Range</th><th>Effect</th></tr></thead><tbody>${spells}</tbody></table></div></div>`
+          : ""
+      }
+
+      <div class="card">
+        <h3 class="card-title">Skills</h3>
+        <div class="skills-grid">${skillsHtml}</div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card"><h3 class="card-title">Class Features</h3><pre class="pre-block">${escapeHtml((f["CLASS FEATURES 1"] || "") + "\n\n" + (f["CLASS FEATURES 2"] || ""))}</pre></div>
+        <div class="card"><h3 class="card-title">Species Traits &amp; Feats</h3><pre class="pre-block">${escapeHtml((f["SPECIES TRAITS"] || "") + "\n\n" + (f.FEATS || ""))}</pre></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card"><h3 class="card-title">Equipment (${escapeHtml(f.GP || "0")} GP)</h3><pre class="pre-block">${escapeHtml(f.EQUIPMENT || "")}</pre></div>
+        <div class="card"><h3 class="card-title">Proficiencies &amp; Languages</h3><pre class="pre-block">Tools: ${escapeHtml(f["TOOL PROF"] || "")}\nWeapons/Armor: ${escapeHtml(f["WEAPON PROF"] || "")}\nLanguages: ${escapeHtml(f.LANGUAGES || "")}</pre></div>
+      </div>
+    `;
+
+    modal.classList.remove("hidden");
+  }
+
+  function bindModal() {
+    const modal = document.getElementById("sheet-modal");
+    const closeBtn = document.getElementById("modal-close-btn");
+    closeBtn.addEventListener("click", () => modal.classList.add("hidden"));
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) modal.classList.add("hidden");
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") modal.classList.add("hidden");
+    });
+  }
+
+  initHeader();
+  bindNav();
+  bindModal();
+  renderDispatch();
+  renderChronicle();
+  renderParty();
+  renderQuests();
+  renderWorld();
+})();
