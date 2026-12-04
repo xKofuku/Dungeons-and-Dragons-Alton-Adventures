@@ -64,6 +64,7 @@
 | :--- | :---: | :---: | :---: | :--- |
 | **Longsword** | **+5** | **1d8 + 5** Slashing | **Sap** | **Dueling Fighting Style (+2 dmg)**. On hit, foe has **Disadvantage on next attack**! Reroll damage with *Savage Attacker*! |
 | **Javelin (x6)** | **+5** | **1d6 + 3** Piercing | **Slow** | Thrown (30/120 ft). On hit, reduce target speed by **10 feet**. |
+| **Edgy** *(Sentient Weapon)* | **+5** | **1d12 + 3** | — | Sentient weapon recovered from 1st library. Two-handed *(no Dueling +2; stow Shield to wield)*. Reroll `1d12` with *Savage Attacker*! |
 | **Shield** | — | — | — | **+2 AC** (Checked on sheet). |
 
 ---
@@ -106,7 +107,7 @@
 ## Equipment & Campaign Inventory
 
 * **Armor**: Chain Mail (16 AC) & Shield (+2 AC) = **AC 18**
-* **Weapons**: Longsword, 6 Javelins
+* **Weapons**: Longsword, 6 Javelins, **Edgy** *(sentient weapon from 1st library)*
 * **Holy Symbol**: Amulet
 * **Packs**: Priest's Pack, Soldier Uniform, Gaming Set (Dice)
 * **Tomes & Campaign Artifacts**: Personal copy of **Natloom** (Poison recipes: Death Dance, Prespra, Ulcron, Yellow Death)

@@ -300,6 +300,9 @@
     if (lower.includes("jin")) {
       return (data.sheets || []).find((s) => s.id.includes("jin") || s.id.includes("monk"));
     }
+    if (lower.includes("thorfin")) {
+      return (data.sheets || []).find((s) => s.id.includes("thorfin") || s.id.includes("cleric"));
+    }
     return null;
   }
 
@@ -631,7 +634,7 @@
       `;
     });
 
-    const weapons = [1, 2, 3]
+    const weapons = [1, 2, 3, 4]
       .filter((i) => f[`NAME - WEAPON ${i}`])
       .map(
         (i) => `<tr>
@@ -643,7 +646,11 @@
       )
       .join("");
 
-    const spellKeys = ["", "0", "1", "2", "3", "4", "5"];
+    const spellKeys = ["", ...Array.from({ length: 29 }, (_, i) => String(i))];
+    const slotParts = [`${escapeHtml(f["LVL1 TOTAL"] || "0")} Lv1 Slots`];
+    if (f["LVL2 TOTAL"] && f["LVL2 TOTAL"] !== "0") {
+      slotParts.push(`${escapeHtml(f["LVL2 TOTAL"])} Lv2 Slots`);
+    }
     const spells = spellKeys
       .filter((k) => f[`SPELL NAME${k}`])
       .map(
@@ -692,7 +699,7 @@
 
       ${
         spells
-          ? `<div class="card"><h3 class="card-title">Spellcasting (${escapeHtml(f["SPELLCASTING ABILITY"] || "")} &bull; DC ${escapeHtml(f["SPELL SAVE DC"] || "")} &bull; Atk ${escapeHtml(f["SPELL ATTACK BONUS"] || "")} &bull; ${escapeHtml(f["LVL1 TOTAL"] || "0")} Lv1 Slots)</h3><div class="table-wrap"><table class="data-table"><thead><tr><th>Spell</th><th>Level</th><th>Time</th><th>Range</th><th>Effect</th></tr></thead><tbody>${spells}</tbody></table></div></div>`
+          ? `<div class="card"><h3 class="card-title">Spellcasting (${escapeHtml(f["SPELLCASTING ABILITY"] || "")} &bull; DC ${escapeHtml(f["SPELL SAVE DC"] || "")} &bull; Atk ${escapeHtml(f["SPELL ATTACK BONUS"] || "")} &bull; ${slotParts.join(" &bull; ")})</h3><div class="table-wrap"><table class="data-table"><thead><tr><th>Spell</th><th>Level</th><th>Time</th><th>Range</th><th>Effect</th></tr></thead><tbody>${spells}</tbody></table></div></div>`
           : ""
       }
 
