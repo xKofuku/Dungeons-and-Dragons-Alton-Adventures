@@ -10,8 +10,12 @@
     tab: "dispatch",
     chronicleView: "timeline",
     questFilter: "all",
-    npcFilter: "all",
-    npcSearch: ""
+    worldType: "all",
+    worldStatus: "all",
+    worldArea: "all",
+    worldSearch: "",
+    rulesCategory: "all",
+    rulesSearch: ""
   };
 
   const SKILL_CHECKS = {
@@ -506,102 +510,199 @@
   function renderWorld() {
     const el = document.getElementById("tab-world");
     const npcs = data.world.npcs || [];
-
-    const filteredNpcs = npcs.filter((n) => {
-      const nameStr = stripMd(n.NPC || "");
-      const roleStr = stripMd(n["Role & Location"] || "");
-      const allStr = (nameStr + " " + roleStr + " " + stripMd(n["Allegiance / Faction"] || "") + " " + stripMd(n["Key Notes & Relationship"] || "")).toLowerCase();
-
-      if (state.npcFilter === "Shadowdale" && !roleStr.toLowerCase().includes("shadowdale")) return false;
-      if (state.npcFilter === "Fallen" && !/deceased|perished/i.test(nameStr)) return false;
-      if (state.npcSearch && !allStr.includes(state.npcSearch.toLowerCase())) return false;
+    const places = [...(data.world.shadowdale_landmarks || []), ...(data.world.regional_locations || [])];
+    const records = [
+      ...npcs.map((npc) => ({ ...npc, entryType: "person", displayName: stripMd(npc.NPC || "") })),
+      ...places.map((place) => ({ ...place, entryType: "place", displayName: place.Place || "" }))
+    ];
+    const areas = [...new Set(records.map((record) => record.Area).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+    const filtered = records.filter((record) => {
+      const status = String(record.Status || "").toLowerCase();
+      const content = Object.values(record).join(" ").toLowerCase();
+      if (state.worldType !== "all" && record.entryType !== state.worldType) return false;
+      if (state.worldArea !== "all" && record.Area !== state.worldArea) return false;
+      if (state.worldStatus === "known" && /lead|unvisited|not yet met|deceased|perished|pending/i.test(status)) return false;
+      if (state.worldStatus === "leads" && !/lead|unvisited|not yet met|pending/i.test(status)) return false;
+      if (state.worldStatus === "fallen" && !/deceased|perished/i.test(status)) return false;
+      if (state.worldSearch && !content.includes(state.worldSearch.toLowerCase())) return false;
       return true;
     });
+    const badgeClass = (status) => {
+      if (/deceased|perished/i.test(status || "")) return "badge-crimson";
+      if (/lead|unvisited|pending|not yet met/i.test(status || "")) return "badge-amber";
+      if (/visited|active|known|route|seen|explored/i.test(status || "")) return "badge-emerald";
+      return "badge-muted";
+    };
 
     el.innerHTML = `
       <div class="stack-md">
         <div class="section-head" style="margin-bottom:0;">
           <div>
-            <h2 class="section-title">World Atlas &amp; NPC Directory</h2>
-            <p class="section-sub">The 11 Dales, Shadowdale landmarks, and known contacts</p>
+            <h2 class="section-title">World Atlas &amp; People</h2>
+            <p class="section-sub">Search the places, contacts, and leads recorded in the campaign so far.</p>
           </div>
         </div>
 
         <div class="card">
-          <div class="controls-bar" style="margin-bottom:14px;">
-            <h3 class="card-title" style="margin:0;">NPC Directory (${filteredNpcs.length})</h3>
-            <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
-              <div class="pill-group">
-                <button class="filter-pill ${state.npcFilter === "all" ? "active" : ""}" data-nf="all">All</button>
-                <button class="filter-pill ${state.npcFilter === "Shadowdale" ? "active" : ""}" data-nf="Shadowdale">Shadowdale</button>
-                <button class="filter-pill ${state.npcFilter === "Fallen" ? "active" : ""}" data-nf="Fallen">Fallen / Deceased</button>
-              </div>
-              <input id="npc-search-input" class="search-input" type="search" placeholder="Search NPCs, factions, clues..." value="${escapeHtml(state.npcSearch)}" />
+          <div class="atlas-toolbar">
+            <label class="atlas-search-label" for="world-search-input">Search atlas</label>
+            <input id="world-search-input" class="search-input" type="search" placeholder="Names, places, factions, notes..." value="${escapeHtml(state.worldSearch)}" />
+            <div class="pill-group" aria-label="Directory type">
+              <button class="filter-pill ${state.worldType === "all" ? "active" : ""}" data-world-type="all">All (${records.length})</button>
+              <button class="filter-pill ${state.worldType === "person" ? "active" : ""}" data-world-type="person">People (${npcs.length})</button>
+              <button class="filter-pill ${state.worldType === "place" ? "active" : ""}" data-world-type="place">Places (${places.length})</button>
             </div>
           </div>
-
-          <div class="table-wrap">
-            <table class="data-table">
-              <thead><tr><th>NPC</th><th>Role &amp; Location</th><th>Allegiance</th><th>Key Notes &amp; Relationship</th></tr></thead>
-              <tbody>
-                ${
-                  filteredNpcs.length
-                    ? filteredNpcs
-                        .map((n) => {
-                          const isFallen = /deceased|perished/i.test(n.NPC || "");
-                          return `<tr>
-                            <td>${formatMd(n.NPC)} ${isFallen ? '<span class="badge badge-crimson" style="margin-left:4px;">Fallen</span>' : ""}</td>
-                            <td>${formatMd(n["Role & Location"])}</td>
-                            <td>${formatMd(n["Allegiance / Faction"])}</td>
-                            <td>${formatMd(n["Key Notes & Relationship"])}</td>
-                          </tr>`;
-                        })
-                        .join("")
-                    : '<tr><td colspan="4" style="text-align:center;color:var(--text-muted);padding:20px;">No NPCs match your filter.</td></tr>'
-                }
-              </tbody>
-            </table>
+          <div class="atlas-filter-row">
+            <div class="pill-group" aria-label="Status filter">
+              <button class="filter-pill ${state.worldStatus === "all" ? "active" : ""}" data-world-status="all">Any status</button>
+              <button class="filter-pill ${state.worldStatus === "known" ? "active" : ""}" data-world-status="known">Encountered / known</button>
+              <button class="filter-pill ${state.worldStatus === "leads" ? "active" : ""}" data-world-status="leads">Leads / unvisited</button>
+              <button class="filter-pill ${state.worldStatus === "fallen" ? "active" : ""}" data-world-status="fallen">Fallen</button>
+            </div>
+            <label class="filter-select-label">Area
+              <select id="world-area-filter" class="filter-select">
+                <option value="all">All areas</option>
+                ${areas.map((area) => `<option value="${escapeHtml(area)}" ${state.worldArea === area ? "selected" : ""}>${escapeHtml(area)}</option>`).join("")}
+              </select>
+            </label>
+          </div>
+          <p class="atlas-result-count" aria-live="polite">Showing ${filtered.length} of ${records.length} entries</p>
+          <div class="directory-grid">
+            ${filtered.length ? filtered.map((record) => {
+              const status = record.Status || "Status not recorded";
+              const isPerson = record.entryType === "person";
+              const title = isPerson ? record.displayName : record.Place;
+              return `<article class="directory-card">
+                <div class="directory-card-heading">
+                  <div>
+                    <span class="directory-kind">${isPerson ? "Person" : "Place"}</span>
+                    <h3>${escapeHtml(title)}</h3>
+                  </div>
+                  <span class="badge ${badgeClass(status)}">${escapeHtml(status)}</span>
+                </div>
+                ${isPerson
+                  ? `<p class="directory-role">${formatMd(record["Role & Location"] || "")}</p>
+                     <p class="directory-faction">${formatMd(record["Allegiance / Faction"] || "")}</p>
+                     <p>${formatMd(record["Key Notes & Relationship"] || "")}</p>`
+                  : `<p>${formatMd(record.Description || "")}</p>`}
+                <div class="directory-meta">
+                  <span><strong>Area</strong>${escapeHtml(record.Area || "Not recorded")}</span>
+                  <span><strong>First encountered</strong>${escapeHtml(record["First Encountered"] || "Not recorded")}</span>
+                </div>
+              </article>`;
+            }).join("") : '<p class="empty-state">No people or places match those filters. Try a broader search.</p>'}
           </div>
         </div>
 
-        <div class="grid-2">
-          <div class="card">
-            <h3 class="card-title">Shadowdale Landmarks</h3>
-            ${renderBullets(data.world.shadowdale_landmarks)}
-          </div>
-          <div class="card">
-            <h3 class="card-title">Regional &amp; Hidden Locations</h3>
-            ${renderBullets(data.world.regional_locations)}
-          </div>
-        </div>
-
-        <div class="card">
-          <h3 class="card-title">Regional Lore &amp; Factions</h3>
+        <details class="card lore-accordion">
+          <summary>Regional lore &amp; factions</summary>
           ${renderBullets(data.world.regional_lore)}
-        </div>
+        </details>
       </div>
     `;
 
-    el.querySelectorAll("[data-nf]").forEach((btn) => {
+    el.querySelectorAll("[data-world-type]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        state.npcFilter = btn.dataset.nf;
+        state.worldType = btn.dataset.worldType;
         renderWorld();
       });
     });
-
-    const searchInput = document.getElementById("npc-search-input");
+    el.querySelectorAll("[data-world-status]").forEach((btn) => {
+      btn.addEventListener("click", (btnEvent) => {
+        state.worldStatus = btnEvent.currentTarget.dataset.worldStatus;
+        renderWorld();
+      });
+    });
+    const areaFilter = document.getElementById("world-area-filter");
+    if (areaFilter) {
+      areaFilter.addEventListener("change", (event) => {
+        state.worldArea = event.target.value;
+        renderWorld();
+      });
+    }
+    const searchInput = document.getElementById("world-search-input");
     if (searchInput) {
       searchInput.addEventListener("input", (e) => {
-        state.npcSearch = e.target.value;
+        state.worldSearch = e.target.value;
         const pos = e.target.selectionStart;
         renderWorld();
-        const refreshed = document.getElementById("npc-search-input");
+        const refreshed = document.getElementById("world-search-input");
         if (refreshed) {
           refreshed.focus();
           refreshed.setSelectionRange(pos, pos);
         }
       });
     }
+  }
+
+  function renderPlayerRules() {
+    const el = document.getElementById("tab-rules");
+    const rules = data.player_rules || [];
+    const categories = [...new Set(rules.map((rule) => rule.category).filter(Boolean))];
+    const filteredRules = rules.filter((rule) => {
+      const content = Object.values(rule).join(" ").toLowerCase();
+      return (state.rulesCategory === "all" || rule.category === state.rulesCategory) &&
+        (!state.rulesSearch || content.includes(state.rulesSearch.toLowerCase()));
+    });
+
+    el.innerHTML = `
+      <div class="stack-md">
+        <div class="section-head" style="margin-bottom:0;">
+          <div>
+            <h2 class="section-title">Player Rules Quick Reference</h2>
+            <p class="section-sub">A table-side reminder for the 2024 rules: actions, travel, hiding, rests, and common edge cases.</p>
+          </div>
+        </div>
+        <div class="rules-notice">
+          <strong>Quick reference, not a replacement for the rulebook.</strong>
+          These are concise summaries; the DM adjudicates situations and campaign-specific rulings.
+          <span class="rules-source-links">
+            Official sources:
+            <a href="https://www.dndbeyond.com/sources/dnd/br-2024/playing-the-game" target="_blank" rel="noopener noreferrer">2024 Basic Rules: Playing the Game</a>
+            <a href="https://www.dndbeyond.com/sources/dnd/br-2024/rules-glossary" target="_blank" rel="noopener noreferrer">Rules Glossary</a>
+          </span>
+        </div>
+        <div class="card">
+          <div class="rules-toolbar">
+            <label class="atlas-search-label" for="rules-search-input">Find a rule</label>
+            <input id="rules-search-input" class="search-input" type="search" placeholder="Search actions, travel, items..." value="${escapeHtml(state.rulesSearch)}" />
+            <div class="pill-group" aria-label="Rule category">
+              <button class="filter-pill ${state.rulesCategory === "all" ? "active" : ""}" data-rules-category="all">All</button>
+              ${categories.map((category) => `<button class="filter-pill ${state.rulesCategory === category ? "active" : ""}" data-rules-category="${escapeHtml(category)}">${escapeHtml(category)}</button>`).join("")}
+            </div>
+          </div>
+          <p class="atlas-result-count" aria-live="polite">Showing ${filteredRules.length} of ${rules.length} rules</p>
+          <div class="rules-grid">
+            ${filteredRules.length ? filteredRules.map((rule) => `<article class="rule-card">
+              <div class="rule-card-heading">
+                <span class="badge badge-arcane">${escapeHtml(rule.category)}</span>
+                <h3>${escapeHtml(rule.title)}</h3>
+              </div>
+              <p>${escapeHtml(rule.summary)}</p>
+              ${rule.tip ? `<p class="rule-tip"><strong>At the table:</strong> ${escapeHtml(rule.tip)}</p>` : ""}
+              <small>${escapeHtml(rule.reference || "2024 rules reference")}</small>
+            </article>`).join("") : '<p class="empty-state">No rules match that search. Try another word or category.</p>'}
+          </div>
+        </div>
+      </div>
+    `;
+
+    el.querySelectorAll("[data-rules-category]").forEach((button) => {
+      button.addEventListener("click", () => {
+        state.rulesCategory = button.dataset.rulesCategory;
+        renderPlayerRules();
+      });
+    });
+    const searchInput = document.getElementById("rules-search-input");
+    searchInput.addEventListener("input", (event) => {
+      state.rulesSearch = event.target.value;
+      const position = event.target.selectionStart;
+      renderPlayerRules();
+      const refreshed = document.getElementById("rules-search-input");
+      refreshed.focus();
+      refreshed.setSelectionRange(position, position);
+    });
   }
 
   function openSheetModal(sheetId) {
@@ -822,4 +923,5 @@
   renderParty();
   renderQuests();
   renderWorld();
+  renderPlayerRules();
 })();

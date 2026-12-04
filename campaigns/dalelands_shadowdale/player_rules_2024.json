@@ -1,0 +1,128 @@
+[
+  {
+    "category": "Turns",
+    "title": "Your turn at a glance",
+    "summary": "On your turn, you can move up to your Speed and take one action. You can usually split movement before and after your action. A Bonus Action is available only when a feature or spell grants one.",
+    "tip": "Tell the table what you want to do; the DM can help identify the action or check involved.",
+    "reference": "2024 Player's Handbook — Combat"
+  },
+  {
+    "category": "Actions",
+    "title": "Common actions",
+    "summary": "Attack, Dash, Disengage, Dodge, Help, Hide, Influence, Magic, Ready, Search, Study, and Utilize are the main actions. Each has a specific use; some class features or spells offer other options.",
+    "tip": "If an action is unclear, describe your intent first and let the DM call for a roll or resolve it narratively.",
+    "reference": "2024 Player's Handbook — Actions"
+  },
+  {
+    "category": "Actions",
+    "title": "Attack",
+    "summary": "Make an attack with a weapon or an Unarmed Strike. A feature such as Extra Attack can let you make more than one attack when you take this action.",
+    "tip": "Announce your target and attack; on a hit, roll the damage shown for that attack.",
+    "reference": "2024 Player's Handbook — Actions"
+  },
+  {
+    "category": "Actions",
+    "title": "Dash, Disengage, and Dodge",
+    "summary": "Dash gives you extra movement for the turn. Disengage prevents your movement from provoking Opportunity Attacks for the rest of that turn. Dodge imposes Disadvantage on attacks against you and gives you Advantage on Dexterity saves until your next turn; it ends early if you are Incapacitated or your Speed is 0.",
+    "tip": "These are actions unless a feature says you can use them another way.",
+    "reference": "2024 Player's Handbook — Actions"
+  },
+  {
+    "category": "Actions",
+    "title": "Help, Influence, Search, and Study",
+    "summary": "Help an ally with an ability check or attack when you can meaningfully assist, or administer first aid. Influence is for trying to change a creature's attitude. Search uses your senses to find something, while Study applies knowledge or reasoning to understand it.",
+    "tip": "Say how you are helping, persuading, searching, or studying; the DM decides whether a roll is needed.",
+    "reference": "2024 Player's Handbook — Actions"
+  },
+  {
+    "category": "Actions",
+    "title": "Ready",
+    "summary": "Choose an action and a perceivable trigger. If the trigger happens before your next turn, you can use your Reaction to take the readied action.",
+    "tip": "State both the trigger and the response clearly. Readying a spell can require Concentration and expends its slot when readied.",
+    "reference": "2024 Player's Handbook — Actions"
+  },
+  {
+    "category": "Turn timing",
+    "title": "Bonus Actions",
+    "summary": "You can take a Bonus Action only when a feature, spell, or other rule gives you one. You can take no more than one Bonus Action on your turn.",
+    "tip": "Having a free hand or unused time does not create a Bonus Action option by itself.",
+    "reference": "2024 Player's Handbook — Combat"
+  },
+  {
+    "category": "Turn timing",
+    "title": "Reactions",
+    "summary": "A Reaction is a quick response to a defined trigger, such as an Opportunity Attack or a spell's reaction trigger. After using one, you must wait until the start of your next turn to use another.",
+    "tip": "You can take a Reaction on another creature's turn when its trigger occurs.",
+    "reference": "2024 Player's Handbook — Combat"
+  },
+  {
+    "category": "Movement",
+    "title": "Movement and Opportunity Attacks",
+    "summary": "Move up to your Speed on your turn and split that movement around your action. Moving out of an enemy's reach can provoke an Opportunity Attack; teleporting and being moved without using your movement, action, Bonus Action, or Reaction do not provoke one.",
+    "tip": "Disengage is the usual way to move away safely when you are within an enemy's reach.",
+    "reference": "2024 Player's Handbook — Movement and Position"
+  },
+  {
+    "category": "Stealth",
+    "title": "Hiding",
+    "summary": "To take the Hide action, you must be Heavily Obscured or behind Three-Quarters or Total Cover, out of enemies' line of sight, and succeed on a DC 15 Dexterity (Stealth) check. Success gives you the Invisible condition while hidden; your check total becomes the DC to find you with Wisdom (Perception).",
+    "tip": "An attack, a spell with a Verbal component, a sound louder than a whisper, or being found ends hiding. The DM decides when circumstances allow it.",
+    "reference": "2024 Player's Handbook — Actions; Conditions"
+  },
+  {
+    "category": "Items",
+    "title": "Object interaction",
+    "summary": "When time is short, such as in combat, you can interact with one object or environmental feature for free during your movement or action, such as drawing a weapon or opening a door. A second interaction requires the Utilize action.",
+    "tip": "There is no general-purpose 'free action'. Describe what you want to do; the DM determines whether it is simple, takes an action, or needs a check.",
+    "reference": "2024 Player's Handbook — Combat; Actions"
+  },
+  {
+    "category": "Items",
+    "title": "Utilize",
+    "summary": "Use this action for an item's special use or a task that needs focused attention, such as activating an item or manipulating something complex.",
+    "tip": "An item's description can specify a different action or timing.",
+    "reference": "2024 Player's Handbook — Actions; Equipment"
+  },
+  {
+    "category": "Travel",
+    "title": "Travel pace",
+    "summary": "Outside combat, Fast pace covers about 4 miles per hour (30 per day) but gives Disadvantage on Wisdom (Perception or Survival) and Dexterity (Stealth) checks. Normal pace covers 3 miles per hour (24 per day) and gives Disadvantage on Dexterity (Stealth). Slow pace covers 2 miles per hour (18 per day) and gives Advantage on Wisdom (Perception or Survival).",
+    "tip": "Agree on pace and marching order, including who is navigating, scouting, or watching. Terrain, mounts, and the DM's journey rules can change progress.",
+    "reference": "2024 Player's Handbook — Travel"
+  },
+  {
+    "category": "Rest",
+    "title": "Short and Long Rests",
+    "summary": "A Short Rest is at least 1 hour of downtime; you can spend available Hit Dice to regain Hit Points. A Long Rest is 8 hours of rest and downtime and restores resources described by your character's features and the rules.",
+    "tip": "The DM determines whether the location is safe enough and whether interruptions prevent a rest from providing its benefits.",
+    "reference": "2024 Player's Handbook — Resting"
+  },
+  {
+    "category": "Items",
+    "title": "Potions",
+    "summary": "Drinking a potion takes a Bonus Action. Administering a potion to another creature takes an action.",
+    "tip": "Check the item's description for its effect and any special requirements.",
+    "reference": "2024 Player's Handbook — Equipment"
+  },
+  {
+    "category": "Rules",
+    "title": "Heroic Inspiration",
+    "summary": "Spend Heroic Inspiration immediately after rolling a die to reroll it, and use the new roll. You can hold only one at a time.",
+    "tip": "Choose whether to spend it after seeing the roll, before the outcome is resolved.",
+    "reference": "2024 Player's Handbook — Rules Glossary"
+  },
+  {
+    "category": "Rules",
+    "title": "Surprise",
+    "summary": "A surprised creature has Disadvantage on its Initiative roll. Surprise does not remove its turn; it acts in initiative order as usual.",
+    "tip": "The DM determines who is surprised based on awareness and circumstances.",
+    "reference": "2024 Player's Handbook — Combat"
+  },
+  {
+    "category": "Rules",
+    "title": "Exhaustion",
+    "summary": "Exhaustion has 10 levels. Each level gives a −1 penalty to D20 Tests and reduces Speed by 5 feet. At level 10, a creature dies.",
+    "tip": "Track the level and apply both penalties; remove Exhaustion only as the rules or DM directs.",
+    "reference": "2024 Player's Handbook — Conditions"
+  }
+]
