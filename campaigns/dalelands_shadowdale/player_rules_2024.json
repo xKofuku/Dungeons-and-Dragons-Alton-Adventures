@@ -1,128 +1,516 @@
 [
   {
-    "category": "Turns",
+    "category": "Turn & Action Economy",
     "title": "Your turn at a glance",
-    "summary": "On your turn, you can move up to your Speed and take one action. You can usually split movement before and after your action. A Bonus Action is available only when a feature or spell grants one.",
+    "summary": "On your turn, you can move up to your Speed and take one action. You can split movement around your action, Bonus Action, or Reaction. A Bonus Action is available only when a rule grants one.",
+    "details": [
+      "Movement: Spend up to your current Speed. You can divide it into portions and move before or after an action, Bonus Action, or Reaction you take on your turn.",
+      "Action: You normally take one action on your turn. A feature can give you a different action option or an exception.",
+      "Bonus Action: You can take one only when a rule gives you one; having spare time does not create one.",
+      "Communication: Short speech and gestures can happen during your turn without using your action or movement. A longer task may need an action."
+    ],
+    "example": "With Speed 30 feet, you could move 10 feet, take the Attack action, then move the remaining 20 feet.",
     "tip": "Tell the table what you want to do; the DM can help identify the action or check involved.",
     "reference": "2024 Player's Handbook — Combat"
   },
   {
-    "category": "Actions",
+    "category": "Turn & Action Economy",
     "title": "Common actions",
     "summary": "Attack, Dash, Disengage, Dodge, Help, Hide, Influence, Magic, Ready, Search, Study, and Utilize are the main actions. Each has a specific use; some class features or spells offer other options.",
+    "details": [
+      "Attack makes a weapon attack or Unarmed Strike. Dash grants extra movement; Disengage protects your movement from Opportunity Attacks for the turn; Dodge makes you harder to hit and helps against Dexterity saves.",
+      "Help assists an ally, Hide attempts to conceal you, and Influence tries to change a creature's attitude.",
+      "Magic is used to cast a spell or use a magical feature or item. Ready prepares an action for a trigger.",
+      "Search uses your senses to find something; Study applies knowledge or reasoning; Utilize uses an object that requires an action."
+    ],
+    "example": "If a suspicious statue may be trapped, describe how you inspect it; the DM may call for Search or Study depending on what you do.",
     "tip": "If an action is unclear, describe your intent first and let the DM call for a roll or resolve it narratively.",
     "reference": "2024 Player's Handbook — Actions"
   },
   {
-    "category": "Actions",
+    "category": "Turn & Action Economy",
     "title": "Attack",
     "summary": "Make an attack with a weapon or an Unarmed Strike. A feature such as Extra Attack can let you make more than one attack when you take this action.",
+    "details": [
+      "Roll a d20 and add the ability modifier used by that attack, your Proficiency Bonus if you are proficient with the weapon, and any other applicable modifiers.",
+      "The attack hits if the total equals or exceeds the target's Armor Class. On a hit, roll the attack's damage and apply its relevant damage modifiers.",
+      "Some features, such as Extra Attack, let you make multiple attacks as part of one Attack action. Follow the feature for how many attacks and how movement fits between them.",
+      "The Attack action also lets you equip or unequip a weapon as part of an attack, subject to the weapon and feature rules."
+    ],
+    "example": "A proficient character attacks with a longsword: roll a d20, add the ability modifier and Proficiency Bonus, compare the total to the target's AC, then roll the weapon's damage on a hit.",
     "tip": "Announce your target and attack; on a hit, roll the damage shown for that attack.",
     "reference": "2024 Player's Handbook — Actions"
   },
   {
-    "category": "Actions",
+    "category": "Turn & Action Economy",
     "title": "Dash, Disengage, and Dodge",
-    "summary": "Dash gives you extra movement for the turn. Disengage prevents your movement from provoking Opportunity Attacks for the rest of that turn. Dodge imposes Disadvantage on attacks against you and gives you Advantage on Dexterity saves until your next turn; it ends early if you are Incapacitated or your Speed is 0.",
+    "summary": "Dash gives you extra movement for the turn. Disengage prevents your movement from provoking Opportunity Attacks for the rest of that turn. Dodge gives attackers you can see Disadvantage on attacks against you and gives you Advantage on Dexterity saves until your next turn; it ends early if you are Incapacitated or your Speed is 0.",
+    "details": [
+      "Dash: Gain extra movement for this turn equal to your Speed after modifiers. If you have another movement speed, the rules let you choose which speed to use.",
+      "Disengage: Your movement does not provoke Opportunity Attacks for the rest of this turn. It does not prevent other reactions or effects that are not Opportunity Attacks.",
+      "Dodge: Until the start of your next turn, attack rolls against you have Disadvantage if you can see the attacker, and you make Dexterity saving throws with Advantage.",
+      "The Dodge benefits end if you have the Incapacitated condition or your Speed becomes 0. A feature may let you take one of these actions as a Bonus Action instead."
+    ],
+    "example": "If you need to pass an enemy to reach an ally, Disengage first; if you expect to hold your ground under attack, Dodge may be more useful.",
     "tip": "These are actions unless a feature says you can use them another way.",
     "reference": "2024 Player's Handbook — Actions"
   },
   {
-    "category": "Actions",
+    "category": "Turn & Action Economy",
     "title": "Help, Influence, Search, and Study",
     "summary": "Help an ally with an ability check or attack when you can meaningfully assist, or administer first aid. Influence is for trying to change a creature's attitude. Search uses your senses to find something, while Study applies knowledge or reasoning to understand it.",
+    "details": [
+      "Help with a check: Choose one of your skill or tool proficiencies and an ally near enough for you to assist verbally or physically. The ally has Advantage on its next check with that proficiency before the start of your next turn, if the DM agrees the help is possible.",
+      "Help can instead distract an enemy within 5 feet of you, giving an ally Advantage on their next attack against it before the start of your next turn. The DM decides whether your assistance is possible.",
+      "You can use Help to stabilize a creature at 0 Hit Points: make a DC 10 Wisdom (Medicine) check. On a success, the creature becomes Stable.",
+      "Influence: Describe how you communicate. A willing creature complies without a check; an unwilling creature refuses without one. If it is hesitant, the DM calls for an ability check, with a default DC of 15 or its Intelligence score, whichever is higher. Friendly creatures give you Advantage and Hostile creatures impose Disadvantage. On a failure, wait 24 hours (or a DM-set interval) before repeating the same request.",
+      "Search is a Wisdom check to notice something non-obvious. The approach can use Insight to read a creature's state of mind, Medicine to identify an ailment or cause of death, Perception to spot a concealed creature or object, or Survival to find tracks or food.",
+      "Study is an Intelligence check to recall or analyze information. Describe what you are examining; the DM chooses a relevant skill and decides what you learn."
+    ],
+    "tableTitle": "Exploration actions at a glance",
+    "tableHeaders": ["Action", "Ability or skills", "Typical use"],
+    "tableRows": [
+      ["Search", "Wisdom: Insight, Medicine, Perception, Survival", "Notice something non-obvious, including a creature's state of mind, clues, concealed things, tracks, or food."],
+      ["Study", "Intelligence: Arcana, History, Investigation, Nature, Religion", "Recall or analyze knowledge, a clue, text, trap, or device."],
+      ["Influence", "Charisma: Deception, Intimidation, Performance, Persuasion; Wisdom: Animal Handling", "Urge a creature; the DM determines if a check is needed and the right approach."],
+      ["Utilize", "Usually no check unless the DM calls for one", "Use an object that requires an action, such as a tool or mechanism."],
+      ["Magic", "Spell or feature rules", "Cast a spell or use a feature or magic item that requires the Magic action."]
+    ],
+    "example": "To help the Rogue pick a lock, explain how you steady the mechanism or watch for a hidden catch; the DM decides if that grants the Help benefit.",
     "tip": "Say how you are helping, persuading, searching, or studying; the DM decides whether a roll is needed.",
     "reference": "2024 Player's Handbook — Actions"
   },
   {
-    "category": "Actions",
+    "category": "Turn & Action Economy",
     "title": "Ready",
-    "summary": "Choose an action and a perceivable trigger. If the trigger happens before your next turn, you can use your Reaction to take the readied action.",
-    "tip": "State both the trigger and the response clearly. Readying a spell can require Concentration and expends its slot when readied.",
+    "summary": "Choose a perceivable trigger and either an action or movement up to your Speed. If the trigger happens before your next turn, you can use your Reaction to take that action or move.",
+    "details": [
+      "Choose a trigger you can perceive and decide whether you will take an action or move up to your Speed in response. The trigger must happen before the start of your next turn.",
+      "When the trigger occurs, you can use your Reaction immediately after it finishes to take the chosen action or move, or you can ignore the trigger. If you do not use the Reaction before your next turn, the opportunity passes.",
+      "If you Ready a spell, you cast it as part of Ready and expend any resources it requires. You hold its energy with Concentration and release it with your Reaction when the trigger occurs.",
+      "If your Concentration is broken, the readied spell dissipates without taking effect. If its trigger does not occur before your next turn, it also dissipates."
+    ],
+    "example": "You Ready an attack for when a guard steps through the doorway. If the guard enters before your next turn, use your Reaction to make the attack.",
+    "tip": "State both the trigger and your response clearly. A readied spell is cast immediately, requires Concentration while held, and uses any required resources before it is released.",
     "reference": "2024 Player's Handbook — Actions"
   },
   {
-    "category": "Turn timing",
+    "category": "Turn & Action Economy",
     "title": "Bonus Actions",
     "summary": "You can take a Bonus Action only when a feature, spell, or other rule gives you one. You can take no more than one Bonus Action on your turn.",
+    "details": [
+      "A Bonus Action is an additional type of action available on your turn only when a rule explicitly grants an option that uses it.",
+      "You can take at most one Bonus Action during a turn, even if several features could use one.",
+      "A Bonus Action does not replace your normal action, and an unused action does not convert into a Bonus Action."
+    ],
+    "example": "A Rogue can use Cunning Action to Dash as a Bonus Action, then still take their normal action.",
     "tip": "Having a free hand or unused time does not create a Bonus Action option by itself.",
     "reference": "2024 Player's Handbook — Combat"
   },
   {
-    "category": "Turn timing",
+    "category": "Turn & Action Economy",
     "title": "Reactions",
     "summary": "A Reaction is a quick response to a defined trigger, such as an Opportunity Attack or a spell's reaction trigger. After using one, you must wait until the start of your next turn to use another.",
+    "details": [
+      "A Reaction happens in response to a specific trigger written in a rule, feature, or spell. You can choose not to use it when the trigger occurs.",
+      "You can take no more than one Reaction before the start of your next turn. You regain the ability to take a Reaction at the start of your turn.",
+      "A Reaction can occur on another creature's turn. The timing in the triggering rule determines exactly when it resolves."
+    ],
+    "example": "When a hostile creature you can see leaves your reach, you may use your Reaction to make an Opportunity Attack if you have not spent your Reaction.",
     "tip": "You can take a Reaction on another creature's turn when its trigger occurs.",
     "reference": "2024 Player's Handbook — Combat"
   },
   {
-    "category": "Movement",
+    "category": "Movement & Exploration",
     "title": "Movement and Opportunity Attacks",
-    "summary": "Move up to your Speed on your turn and split that movement around your action. Moving out of an enemy's reach can provoke an Opportunity Attack; teleporting and being moved without using your movement, action, Bonus Action, or Reaction do not provoke one.",
+    "summary": "Move up to your Speed on your turn and split that movement around your actions. Moving out of an enemy's reach can provoke an Opportunity Attack; teleporting and being moved without using your movement, action, Bonus Action, or Reaction do not provoke one.",
+    "details": [
+      "You can move up to your Speed on your turn and split the distance around an action, Bonus Action, or Reaction. Difficult Terrain costs 1 extra foot of movement for each foot you travel through it.",
+      "An Opportunity Attack is a Reaction. It can occur when a creature you can see leaves your reach using its movement, action, Bonus Action, Reaction, or one of its speeds.",
+      "The attack happens immediately before the creature leaves your reach and is usually one melee attack with a weapon or Unarmed Strike.",
+      "Teleporting does not provoke an Opportunity Attack. Neither does being moved without using your movement, action, Bonus Action, or Reaction. Disengage prevents your movement from provoking them for the rest of your turn."
+    ],
+    "example": "Walking away from an adjacent foe can trigger an Opportunity Attack. Teleporting away, being pushed, or taking the Disengage action avoids that trigger.",
     "tip": "Disengage is the usual way to move away safely when you are within an enemy's reach.",
     "reference": "2024 Player's Handbook — Movement and Position"
   },
   {
-    "category": "Stealth",
+    "category": "Movement & Exploration",
     "title": "Hiding",
-    "summary": "To take the Hide action, you must be Heavily Obscured or behind Three-Quarters or Total Cover, out of enemies' line of sight, and succeed on a DC 15 Dexterity (Stealth) check. Success gives you the Invisible condition while hidden; your check total becomes the DC to find you with Wisdom (Perception).",
+    "summary": "To take the Hide action, you must be Heavily Obscured or behind Three-Quarters or Total Cover, out of enemies' line of sight, and succeed on a **DC 15 Dexterity (Stealth)** check. Success gives you the Invisible condition while hidden; your check total becomes the DC to find you with Wisdom (Perception).",
+    "details": [
+      "The DM determines whether the circumstances allow you to Hide. You must be Heavily Obscured or behind Three-Quarters or Total Cover and out of any enemy's line of sight.",
+      "Take the Hide action and make a DC 15 Dexterity (Stealth) check. On a success, you have the Invisible condition while hidden; your check total becomes the DC for a creature to find you with Wisdom (Perception).",
+      "You stop being hidden immediately after you make a sound louder than a whisper, an enemy finds you, you make an attack roll, or you cast a spell with a Verbal component.",
+      "Invisible does not mean undetectable: creatures can still infer your location from noise or other evidence, and special senses or effects may reveal you."
+    ],
+    "example": "Alton ducks behind a stone pillar that blocks the guard's line of sight and takes Hide. If his Stealth check succeeds, the guard must search for him against the recorded DC.",
     "tip": "An attack, a spell with a Verbal component, a sound louder than a whisper, or being found ends hiding. The DM decides when circumstances allow it.",
+    "editionNote": "In 2024, a successful Hide action explicitly gives you the Invisible condition, and the Stealth check total sets the DC to find you. This differs from the 2014 hiding procedure.",
     "reference": "2024 Player's Handbook — Actions; Conditions"
   },
   {
-    "category": "Items",
+    "category": "Items & Gear",
     "title": "Object interaction",
     "summary": "When time is short, such as in combat, you can interact with one object or environmental feature for free during your movement or action, such as drawing a weapon or opening a door. A second interaction requires the Utilize action.",
+    "details": [
+      "When timing matters, you get one simple object or environmental interaction for free during your movement or action on your turn.",
+      "Typical quick interactions include opening an ordinary door, picking up a small item, or manipulating a simple feature. The DM decides whether a particular task is simple enough.",
+      "A second interaction in the same turn requires the Utilize action. Some objects require an action every time, as stated in their description.",
+      "This is not a general-purpose free action. Complex, risky, or time-consuming activity may require an action, a check, or more time."
+    ],
+    "example": "You can open a door while moving through it. If you also want to operate a second object during the same turn, the DM may require the Utilize action.",
     "tip": "There is no general-purpose 'free action'. Describe what you want to do; the DM determines whether it is simple, takes an action, or needs a check.",
     "reference": "2024 Player's Handbook — Combat; Actions"
   },
   {
-    "category": "Items",
+    "category": "Items & Gear",
     "title": "Utilize",
-    "summary": "Use this action for an item's special use or a task that needs focused attention, such as activating an item or manipulating something complex.",
+    "summary": "Use the Utilize action when an object requires a focused action to use. The object's description or another rule can specify different timing.",
+    "details": [
+      "Use Utilize to take an action to interact with an object when the task takes more than the one simple interaction allowed during your turn.",
+      "The object might be a tool, mechanism, or piece of equipment. Its description and the DM determine what happens when you use it.",
+      "Magic items and magical features can use the Magic action or another action specified in their rules; do not assume every item uses Utilize."
+    ],
+    "example": "Pulling a simple lever as part of a quick interaction may be easy; operating a complicated mechanism that requires focused effort can take the Utilize action.",
     "tip": "An item's description can specify a different action or timing.",
     "reference": "2024 Player's Handbook — Actions; Equipment"
   },
   {
-    "category": "Travel",
+    "category": "Movement & Exploration",
     "title": "Travel pace",
-    "summary": "Outside combat, Fast pace covers about 4 miles per hour (30 per day) but gives Disadvantage on Wisdom (Perception or Survival) and Dexterity (Stealth) checks. Normal pace covers 3 miles per hour (24 per day) and gives Disadvantage on Dexterity (Stealth). Slow pace covers 2 miles per hour (18 per day) and gives Advantage on Wisdom (Perception or Survival).",
+    "summary": "Outside combat, Fast pace covers about **4 miles per hour (30 per day)** but gives Disadvantage on Wisdom (Perception or Survival) and Dexterity (Stealth) checks. Normal pace covers 3 miles per hour (24 per day) and gives Disadvantage on Dexterity (Stealth). Slow pace covers 2 miles per hour (18 per day) and gives Advantage on Wisdom (Perception or Survival).",
+    "details": [
+      "Fast pace: about 4 miles per hour or 30 miles per day. Travelers have Disadvantage on Wisdom (Perception or Survival) and Dexterity (Stealth) checks.",
+      "Normal pace: about 3 miles per hour or 24 miles per day. Travelers have Disadvantage on Dexterity (Stealth) checks.",
+      "Slow pace: about 2 miles per hour or 18 miles per day. Travelers have Advantage on Wisdom (Perception or Survival) checks.",
+      "The DM can summarize a journey instead of tracking every mile. Establish a marching order so the group knows who is leading, scouting, or likely to face a hazard first.",
+      "These distances assume typical travel conditions. Terrain, weather, mounts, vehicles, and other rules can alter pace or limit choices."
+    ],
+    "tableTitle": "Travel pace effects",
+    "tableHeaders": ["Pace", "Distance", "Checks"],
+    "tableRows": [
+      ["Slow", "2 mi/hour; 18 mi/day", "Advantage on Wisdom (Perception or Survival)."],
+      ["Normal", "3 mi/hour; 24 mi/day", "Disadvantage on Dexterity (Stealth)."],
+      ["Fast", "4 mi/hour; 30 mi/day", "Disadvantage on Wisdom (Perception or Survival) and Dexterity (Stealth)."]
+    ],
+    "example": "If the party is searching for tracks while traveling, a slow pace can help the group's Survival checks; rushing toward a deadline may mean choosing Fast pace and accepting its disadvantages.",
     "tip": "Agree on pace and marching order, including who is navigating, scouting, or watching. Terrain, mounts, and the DM's journey rules can change progress.",
     "reference": "2024 Player's Handbook — Travel"
   },
   {
-    "category": "Rest",
+    "category": "Rest & Recovery",
     "title": "Short and Long Rests",
     "summary": "A Short Rest is at least 1 hour of downtime; you can spend available Hit Dice to regain Hit Points. A Long Rest is 8 hours of rest and downtime and restores resources described by your character's features and the rules.",
+    "details": [
+      "Short Rest: Take 1 hour of downtime, doing nothing more strenuous than reading, talking, eating, or standing watch. You must have at least 1 Hit Point to start. At the end, spend any number of Hit Dice; roll each and add your Constitution modifier to regain Hit Points (minimum 1 Hit Point total). Some features also recharge.",
+      "A Short Rest is interrupted by rolling Initiative, casting a spell other than a cantrip, or taking any damage. An interrupted Short Rest gives no benefits.",
+      "Long Rest: Take at least 8 hours of downtime, including at least 6 hours of sleep and no more than 2 hours of light activity. You must have at least 1 Hit Point to start, and you must wait at least 16 hours after finishing one before starting another.",
+      "At the end, regain all lost Hit Points, all spent Hit Dice, any reduced ability scores, expended spell slots, and 1 Exhaustion level; other features recharge as their descriptions specify. Initiative, casting a non-cantrip spell, taking damage, or 1 hour of walking or other physical exertion interrupts the rest. You can resume it, adding 1 hour per interruption; if at least 1 hour passed before the interruption, you gain Short Rest benefits."
+    ],
+    "example": "After a fight, a character can take an uninterrupted Short Rest and spend Hit Dice. If combat interrupts the party's Long Rest, they can resume it afterward, adding an hour to the time needed.",
     "tip": "The DM determines whether the location is safe enough and whether interruptions prevent a rest from providing its benefits.",
     "reference": "2024 Player's Handbook — Resting"
   },
   {
-    "category": "Items",
+    "category": "Items & Gear",
     "title": "Potions",
     "summary": "Drinking a potion takes a Bonus Action. Administering a potion to another creature takes an action.",
+    "details": [
+      "On your turn, drink a potion by taking a Bonus Action. You need a rule or feature that grants you a Bonus Action option.",
+      "Administering a potion to another creature takes an action. The creature must be within reach and able to receive it, as adjudicated by the DM.",
+      "Follow the item's description for the potion's effect, duration, and any restrictions; the timing rule does not determine the potion's effect."
+    ],
+    "example": "A character can use a Bonus Action to drink a healing potion on their turn. Giving that potion to an unconscious ally takes an action.",
     "tip": "Check the item's description for its effect and any special requirements.",
     "reference": "2024 Player's Handbook — Equipment"
   },
   {
-    "category": "Rules",
+    "category": "Rules & Conditions",
     "title": "Heroic Inspiration",
     "summary": "Spend Heroic Inspiration immediately after rolling a die to reroll it, and use the new roll. You can hold only one at a time.",
+    "details": [
+      "A player character can expend Heroic Inspiration immediately after rolling any die. You must use the new roll.",
+      "You can hold only one Heroic Inspiration at a time. If you gain another while already holding one, the new one is lost unless you give it to a player character who lacks one.",
+      "When Advantage or Disadvantage gives you two d20s, Heroic Inspiration rerolls only one of those dice; choose which one."
+    ],
+    "example": "After seeing a low attack roll, you can spend Heroic Inspiration to reroll it before the outcome is resolved; you must keep the reroll.",
     "tip": "Choose whether to spend it after seeing the roll, before the outcome is resolved.",
     "reference": "2024 Player's Handbook — Rules Glossary"
   },
   {
-    "category": "Rules",
+    "category": "Rules & Conditions",
     "title": "Surprise",
-    "summary": "A surprised creature has Disadvantage on its Initiative roll. Surprise does not remove its turn; it acts in initiative order as usual.",
+    "summary": "Surprise is a combat circumstance, not a condition. A surprised creature has **Disadvantage on Initiative** but still takes its turns and can use Reactions normally.",
+    "details": [
+      "The DM determines whether a creature is surprised when combat begins, based on what it noticed and the circumstances.",
+      "A surprised creature rolls Initiative with Disadvantage. It does not lose its turn, skip its first round, or lose access to Reactions because of surprise alone.",
+      "If a creature has the Invisible condition when it rolls Initiative, it has Advantage on that roll. Apply normal Advantage/Disadvantage rules if both apply."
+    ],
+    "example": "If the party ambushes a guard who did not notice them, the guard may have Disadvantage on Initiative but still takes a turn at their place in the order.",
     "tip": "The DM determines who is surprised based on awareness and circumstances.",
+    "editionNote": "Unlike the 2014 surprise rule, 2024 surprise does not remove a creature's first turn or Reaction; it imposes Disadvantage on Initiative.",
     "reference": "2024 Player's Handbook — Combat"
   },
   {
-    "category": "Rules",
+    "category": "Conditions & Hazards",
     "title": "Exhaustion",
-    "summary": "Exhaustion has 10 levels. Each level gives a −1 penalty to D20 Tests and reduces Speed by 5 feet. At level 10, a creature dies.",
+    "summary": "Exhaustion has **6 levels**. Each level applies **−2 to D20 Tests** and reduces Speed by **5 feet**. At level 6, a creature dies.",
+    "details": [
+      "Exhaustion levels are cumulative. For each level, subtract 2 from every D20 Test, including ability checks, attack rolls, and saving throws.",
+      "For each level, reduce your Speed by 5 feet. Apply the reduction to your Speed, including any other speeds you have.",
+      "A creature dies if its Exhaustion level reaches 6. Finishing a Long Rest removes 1 Exhaustion level; at level 0, the condition ends."
+    ],
+    "example": "A character with Exhaustion 2 takes a −4 penalty to D20 Tests and has 10 feet less Speed until a Long Rest or another effect reduces the condition.",
     "tip": "Track the level and apply both penalties; remove Exhaustion only as the rules or DM directs.",
+    "editionNote": "The 2024 penalty is −2 to D20 Tests and −5 feet of Speed per level. The 2014 rules used a different, escalating penalty table.",
     "reference": "2024 Player's Handbook — Conditions"
+  },
+  {
+    "category": "Movement & Exploration",
+    "title": "Passive Perception",
+    "summary": "Passive Perception is **10 + your Wisdom (Perception) check bonus**. Advantage adds **5**; Disadvantage subtracts **5**.",
+    "details": [
+      "Calculate it as 10 + the bonus you would use for a Wisdom (Perception) check, including your Wisdom modifier, proficiency, and other applicable modifiers.",
+      "If you have Advantage on the relevant Perception checks, add 5 to the score; if you have Disadvantage, subtract 5.",
+      "The DM can use this score to determine whether you notice something without asking you to make a check. It is not limited to spotting hidden creatures."
+    ],
+    "example": "With a +4 Wisdom (Perception) bonus, your Passive Perception is 14, or 19 while you have Advantage on the relevant checks.",
+    "reference": "2024 Player's Handbook — Rules Glossary"
+  },
+  {
+    "category": "Combat & Tactics",
+    "title": "Grapple and Shove",
+    "summary": "Choose Grapple or Shove as an Unarmed Strike option. The target chooses a Strength or Dexterity save against **DC 8 + your Strength modifier + Proficiency Bonus**.",
+    "details": [
+      "An Unarmed Strike can deal damage, grapple, or shove a target within 5 feet. For Grapple and Shove, the target chooses whether to make a Strength or Dexterity saving throw.",
+      "Set the save DC to 8 + your Strength modifier + your Proficiency Bonus.",
+      "Grapple: The target must be no more than one size larger than you, and you must have a free hand. On a failed save, it has the Grappled condition.",
+      "Shove: The target must be no more than one size larger than you. On a failed save, choose to push it 5 feet away or give it the Prone condition.",
+      "These are saving throws, not opposed Athletics or Acrobatics checks. A Grappled creature can use its action to try to escape with Strength (Athletics) or Dexterity (Acrobatics) against the grapple's escape DC."
+    ],
+    "example": "With Strength +3 and Proficiency Bonus +2, your Grapple or Shove save DC is 13. The target chooses Strength or Dexterity for its save.",
+    "editionNote": "The 2024 Unarmed Strike options use a target's Strength or Dexterity saving throw. The 2014 grapple and shove procedures used contested ability checks.",
+    "reference": "2024 Player's Handbook — Unarmed Strike; Grappling"
+  },
+  {
+    "category": "Combat & Spells",
+    "title": "One spell slot per turn",
+    "summary": "On your turn, you can expend at most **one spell slot** to cast a spell. Spells cast without a slot are not limited by this rule.",
+    "details": [
+      "You can expend only one spell slot to cast a spell during a turn. This also applies when one spell uses the Magic action and another would use a Bonus Action.",
+      "Cantrips, spells cast without a slot through a feature, and spells cast from magic items do not expend a spell slot; this limit does not prohibit them, but their casting times and other rules still apply.",
+      "A spell's casting time still determines whether it takes a Magic action, Bonus Action, Reaction, or longer. This rule does not grant extra actions or waive a spell's requirements."
+    ],
+    "example": "On your turn, you can cast a cantrip and a levelled spell using a slot if you have the actions and timing available, but you cannot spend slots on two spells that turn.",
+    "editionNote": "This replaces the 2014 bonus-action-spell restriction with a limit of one expended spell slot per turn.",
+    "reference": "2024 Player's Handbook — Spells"
+  },
+  {
+    "category": "Conditions & Hazards",
+    "title": "Conditions overview",
+    "summary": "Conditions are temporary states defined by their rules. They do not stack with themselves; Exhaustion is the exception.",
+    "details": [
+      "A condition lasts for the duration stated by the effect that caused it, or until a rule or effect ends it.",
+      "If multiple effects give you the same condition, its effects do not become stronger. Track each duration separately when relevant.",
+      "Exhaustion is the exception: its levels are cumulative and increase its penalties."
+    ],
+    "example": "If two effects make a creature Poisoned, it still has the Poisoned effects once; the two effects may have different ending times.",
+    "reference": "2024 Player's Handbook — Conditions"
+  },
+  {
+    "category": "Conditions & Hazards",
+    "title": "Blinded",
+    "summary": "You cannot see, fail ability checks that require sight, and have Disadvantage on your attacks. Attacks against you have Advantage.",
+    "details": [
+      "You cannot see and automatically fail any ability check that requires sight.",
+      "Attack rolls against you have Advantage, and your attack rolls have Disadvantage.",
+      "Blinded does not itself make you Unaware of your surroundings; other senses and rules can still matter."
+    ],
+    "example": "A Blinded creature has Disadvantage on an attack roll, while an attacker has Advantage against it, subject to normal Advantage and Disadvantage rules.",
+    "reference": "2024 Player's Handbook — Conditions"
+  },
+  {
+    "category": "Conditions & Hazards",
+    "title": "Charmed",
+    "summary": "You cannot attack or harm the charmer with damaging effects, and the charmer has Advantage on social checks against you.",
+    "details": [
+      "You cannot attack the charmer or target the charmer with damaging abilities or magical effects.",
+      "The charmer has Advantage on any ability check made to interact socially with you.",
+      "Charmed does not automatically make you obey every command; follow the effect that imposed the condition for any additional rules."
+    ],
+    "example": "A Charmed creature cannot attack its charmer, but the condition alone does not compel it to follow every instruction.",
+    "reference": "2024 Player's Handbook — Conditions"
+  },
+  {
+    "category": "Conditions & Hazards",
+    "title": "Deafened",
+    "summary": "You cannot hear and automatically fail ability checks that require hearing.",
+    "details": [
+      "You cannot hear.",
+      "You automatically fail any ability check that requires hearing.",
+      "The condition does not by itself prevent speech or make you unable to notice things with other senses."
+    ],
+    "example": "A Deafened creature automatically fails a check that depends on hearing footsteps, but might notice them by sight or vibration if the DM allows it.",
+    "reference": "2024 Player's Handbook — Conditions"
+  },
+  {
+    "category": "Conditions & Hazards",
+    "title": "Frightened",
+    "summary": "While the fear source is in your line of sight, you have Disadvantage on attacks and ability checks, and you cannot willingly move closer to it.",
+    "details": [
+      "You have Disadvantage on ability checks and attack rolls while the source of your fear is within your line of sight.",
+      "You cannot willingly move closer to the source of your fear.",
+      "The condition does not require you to move away; other effects can impose additional rules."
+    ],
+    "example": "A Frightened character can retreat or hold position, but cannot willingly approach the visible source of the fear.",
+    "reference": "2024 Player's Handbook — Conditions"
+  },
+  {
+    "category": "Conditions & Hazards",
+    "title": "Grappled",
+    "summary": "Your Speed is 0 and cannot increase. You have Disadvantage on attacks against targets other than your grappler.",
+    "details": [
+      "Your Speed is 0 and cannot increase.",
+      "You have Disadvantage on attack rolls against any target other than the creature grappling you.",
+      "The grappler can drag or carry you while moving, but each foot costs it 1 extra foot unless you are Tiny or at least two sizes smaller than the grappler.",
+      "You can use your action to make a Strength (Athletics) or Dexterity (Acrobatics) check against the grapple's escape DC. The grapple also ends if the grappler is Incapacitated or you are outside its reach; the grappler can release you without an action."
+    ],
+    "example": "If a creature grapples you, your Speed becomes 0, but you can still attack the grappler without the condition's attack penalty.",
+    "reference": "2024 Player's Handbook — Conditions; Grappling"
+  },
+  {
+    "category": "Conditions & Hazards",
+    "title": "Incapacitated",
+    "summary": "You cannot take actions, Bonus Actions, or Reactions; your Concentration ends and you cannot speak.",
+    "details": [
+      "You cannot take any action, Bonus Action, or Reaction.",
+      "Your Concentration is broken, and you cannot speak.",
+      "If you are Incapacitated when you roll Initiative, you have Disadvantage on the roll."
+    ],
+    "example": "An Incapacitated creature cannot take an Opportunity Attack because it cannot take Reactions.",
+    "reference": "2024 Player's Handbook — Conditions"
+  },
+  {
+    "category": "Conditions & Hazards",
+    "title": "Invisible",
+    "summary": "You cannot be seen without a special sense or effect. Attacks against you have Disadvantage; your attacks have Advantage; you have Advantage on Initiative.",
+    "details": [
+      "If you are Invisible when you roll Initiative, you have Advantage on the roll.",
+      "You are concealed from effects that require their targets to be seen unless the effect's creator can see you. Equipment you wear or carry is also concealed.",
+      "Attack rolls against you have Disadvantage, and your attack rolls have Advantage. If a creature can see you, you do not gain these benefits against it.",
+      "Invisible does not mean undetectable: a creature may infer your location from noise or other evidence. The condition's effects end when the source says they end."
+    ],
+    "example": "A guard that cannot see an Invisible creature has Disadvantage on attacks against it; the creature's attacks have Advantage, unless the guard can see it by a special sense.",
+    "reference": "2024 Player's Handbook — Conditions"
+  },
+  {
+    "category": "Conditions & Hazards",
+    "title": "Paralyzed",
+    "summary": "You are Incapacitated, your Speed is 0, you automatically fail Strength and Dexterity saves, and attacks against you have Advantage.",
+    "details": [
+      "You have the Incapacitated condition, and your Speed is 0 and cannot increase.",
+      "You automatically fail Strength and Dexterity saving throws.",
+      "Attack rolls against you have Advantage. Any attack that hits you is a Critical Hit if the attacker is within 5 feet."
+    ],
+    "example": "A melee attack that hits a Paralyzed target from within 5 feet is a Critical Hit.",
+    "reference": "2024 Player's Handbook — Conditions"
+  },
+  {
+    "category": "Conditions & Hazards",
+    "title": "Petrified",
+    "summary": "You become an inanimate substance, are Incapacitated, and gain broad defensive and movement effects.",
+    "details": [
+      "You and your nonmagical carried and worn objects transform into a solid inanimate substance (usually stone); your weight increases tenfold and you stop aging.",
+      "You have the Incapacitated condition; your Speed is 0 and cannot increase.",
+      "You automatically fail Strength and Dexterity saving throws. Attack rolls against you have Advantage, and you have Resistance to all damage.",
+      "You have Immunity to the Poisoned condition."
+    ],
+    "example": "A Petrified creature cannot act and resists damage, but attacks against it have Advantage.",
+    "reference": "2024 Player's Handbook — Conditions"
+  },
+  {
+    "category": "Conditions & Hazards",
+    "title": "Poisoned",
+    "summary": "You have Disadvantage on attack rolls and ability checks.",
+    "details": [
+      "You have Disadvantage on all attack rolls.",
+      "You have Disadvantage on all ability checks.",
+      "Poisoned does not impose Disadvantage on saving throws unless another effect says so."
+    ],
+    "example": "A Poisoned character has Disadvantage on a weapon attack and on a Strength (Athletics) check, but not automatically on a Constitution saving throw.",
+    "reference": "2024 Player's Handbook — Conditions"
+  },
+  {
+    "category": "Conditions & Hazards",
+    "title": "Prone",
+    "summary": "You can crawl or spend half your Speed to stand. Your attacks have Disadvantage; nearby attacks against you have Advantage, and distant ones have Disadvantage.",
+    "details": [
+      "Your movement options are crawling or spending movement equal to half your Speed (round down) to end Prone. If your Speed is 0, you cannot right yourself.",
+      "You have Disadvantage on attack rolls.",
+      "Attack rolls against you have Advantage if the attacker is within 5 feet; otherwise, they have Disadvantage."
+    ],
+    "example": "A melee attack from within 5 feet has Advantage against a Prone target, while a ranged attack from farther away has Disadvantage.",
+    "reference": "2024 Player's Handbook — Conditions"
+  },
+  {
+    "category": "Conditions & Hazards",
+    "title": "Restrained",
+    "summary": "Your Speed is 0, attacks against you have Advantage, your attacks have Disadvantage, and you have Disadvantage on Dexterity saves.",
+    "details": [
+      "Your Speed is 0 and cannot increase.",
+      "Attack rolls against you have Advantage, and your attack rolls have Disadvantage.",
+      "You have Disadvantage on Dexterity saving throws."
+    ],
+    "example": "A Restrained creature is easier to hit, struggles to attack, and has Disadvantage on a Dexterity saving throw against a spell.",
+    "reference": "2024 Player's Handbook — Conditions"
+  },
+  {
+    "category": "Conditions & Hazards",
+    "title": "Stunned",
+    "summary": "You are Incapacitated, your Speed is 0, you automatically fail Strength and Dexterity saves, and attacks against you have Advantage.",
+    "details": [
+      "You have the Incapacitated condition, and your Speed is 0 and cannot increase.",
+      "You automatically fail Strength and Dexterity saving throws.",
+      "Attack rolls against you have Advantage."
+    ],
+    "example": "A Stunned creature cannot take actions or Reactions, and attacks against it have Advantage.",
+    "reference": "2024 Player's Handbook — Conditions"
+  },
+  {
+    "category": "Conditions & Hazards",
+    "title": "Unconscious",
+    "summary": "You are Incapacitated and Prone, drop what you hold, and cannot move. Attacks against you have Advantage; nearby hits are Critical Hits.",
+    "details": [
+      "You have the Incapacitated and Prone conditions and drop whatever you are holding. When Unconscious ends, you remain Prone.",
+      "Your Speed is 0 and cannot increase. You are unaware of your surroundings.",
+      "You automatically fail Strength and Dexterity saving throws, and attack rolls against you have Advantage.",
+      "Any attack that hits you is a Critical Hit if the attacker is within 5 feet."
+    ],
+    "example": "An Unconscious target is Prone; an attack that hits from within 5 feet is a Critical Hit.",
+    "reference": "2024 Player's Handbook — Conditions"
+  },
+  {
+    "category": "Conditions & Hazards",
+    "title": "Burning",
+    "summary": "Burning is a hazard, not a condition: a burning creature or object takes **1d4 Fire damage** at the start of each of its turns.",
+    "details": [
+      "A burning creature or object takes 1d4 Fire damage at the start of each of its turns.",
+      "To extinguish fire on yourself, take an action to give yourself the Prone condition and roll on the ground.",
+      "The fire also goes out if it is doused, submerged, or suffocated."
+    ],
+    "example": "A burning character takes 1d4 Fire damage at the start of their turn until they extinguish the flames or the fire is otherwise put out.",
+    "reference": "2024 Player's Handbook — Hazards"
+  },
+  {
+    "category": "Conditions & Hazards",
+    "title": "Bloodied",
+    "summary": "A creature is Bloodied when it has **half its Hit Point maximum or fewer** remaining.",
+    "details": [
+      "Compare the creature's current Hit Points with half its Hit Point maximum. At exactly half or below, it is Bloodied.",
+      "Bloodied is a descriptive state, not one of the conditions, and has no effect by itself unless another rule refers to it."
+    ],
+    "example": "A creature with a 40 Hit Point maximum is Bloodied at 20 Hit Points or fewer.",
+    "reference": "2024 Player's Handbook — Rules Glossary"
   }
 ]
