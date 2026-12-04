@@ -54,7 +54,7 @@
 * **Tools**: One Gaming Set (Dice)
 * **Armor**: All Armor (Heavy, Medium, Light), Shields
 * **Weapons**: Simple Weapons, Martial Weapons
-* **Languages**: Common, +1 Language of Choice
+* **Languages**: Common, Elvish
 
 ---
 
@@ -77,7 +77,7 @@
 * As a **Bonus Action**, touch a creature to restore 1–15 HP, or spend 5 HP to cure the Poisoned condition.
 
 ### 3. Channel Divinity (2 Uses per Short or Long Rest)
-* **Vow of Enmity (2024 Version)**: As a **Bonus Action**, target an enemy within 30 ft. You gain **Advantage on all attack rolls against that creature for 1 minute**! When that creature drops to 0 HP, you can use your Reaction to immediately transfer the Vow to a new target within 30 ft!
+* **Vow of Enmity (2024 Version)**: As a **Bonus Action**, target an enemy within 30 ft. You gain **Advantage on all attack rolls against that creature for 1 minute**! When that creature drops to 0 HP, you can immediately transfer the Vow to a new target within 30 ft (no action required)!
 * **Divine Sense**: Bonus Action, 60 ft. Detect celestials, fiends, and undead.
 
 ### 4. Paladin Spellcasting (Level 3)
@@ -110,4 +110,4 @@
 * **Holy Symbol**: Amulet
 * **Packs**: Priest's Pack, Soldier Uniform, Gaming Set (Dice)
 * **Tomes & Campaign Artifacts**: Personal copy of **Natloom** (Poison recipes: Death Dance, Prespra, Ulcron, Yellow Death)
-* **Gold**: **51 GP** *(14 starting + 37.5 share from first library)*
+* **Gold**: *(Tracked by player on personal sheet)*

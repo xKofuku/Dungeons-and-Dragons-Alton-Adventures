@@ -10,10 +10,10 @@ primary_tracker: "Alton"
 
 | Name | Class & Species | Level | Equipped Artifacts & Key Notes |
 | :--- | :--- | :---: | :--- |
-| **Alton** *(Player / Note-Taker)* | Halfling Rogue | 3 | Underground contacts in the Dales; holds **Adanar's Blessing (+1d6 on any saving throw)**; personal copy of ***Natloom***. |
+| **Alton** *(Player / Note-Taker)* | Halfling Rogue (Arcane Trickster) | 3 | Underground contacts in the Dales; holds **Adanar's Blessing (+1d6 on any saving throw)**; personal copy of ***Natloom***. |
 | **Thorfin** | Cleric | 3 | Knows **Myth Drannor's** cyclical history; equipped with the **Adventurer's Ring**; built strong rapport *(and flirted)* with **Sunflower Shallain**; personal copy of ***Natloom***. |
-| **Jin** | Monk | 3 | Frontline martial combatant; personal copy of ***Natloom***. |
-| **Azrael** | Paladin | 3 | Spoken to by guardian spirit **"Regret"** at the first library; personal copy of ***Natloom***. |
+| **Jin** | Human Monk (Warrior of the Open Hand) | 3 | Frontline martial combatant; personal copy of ***Natloom***. |
+| **Azrael** | Human Paladin (Oath of Vengeance) | 3 | Spoken to by guardian spirit **"Regret"** at the first library; personal copy of ***Natloom***. |
 
 ---
 

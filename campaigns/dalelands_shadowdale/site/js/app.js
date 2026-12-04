@@ -707,7 +707,7 @@
       </div>
 
       <div class="grid-2">
-        <div class="card"><h3 class="card-title">Equipment (${escapeHtml(f.GP || "0")} GP)</h3><pre class="pre-block">${escapeHtml(f.EQUIPMENT || "")}</pre></div>
+        <div class="card"><h3 class="card-title">Equipment${f.GP ? ` (${escapeHtml(f.GP)} GP)` : ""}</h3><pre class="pre-block">${escapeHtml(f.EQUIPMENT || "")}</pre></div>
         <div class="card"><h3 class="card-title">Proficiencies &amp; Languages</h3><pre class="pre-block">Tools: ${escapeHtml(f["TOOL PROF"] || "")}\nWeapons/Armor: ${escapeHtml(f["WEAPON PROF"] || "")}\nLanguages: ${escapeHtml(f.LANGUAGES || "")}</pre></div>
       </div>
     `;
