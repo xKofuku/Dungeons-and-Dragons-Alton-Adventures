@@ -215,8 +215,9 @@ foreach ($cf in $charFiles) {
     }
 }
 
+$hasActiveJin = @($characters | Where-Object { $_.id -match "^jin_" -or $_.id -match "monk" }).Count -gt 0
 $archiveMonkPath = Join-Path $CampaignDir "characters\archive\human_monk_lv1.json"
-if (Test-Path $archiveMonkPath) {
+if (-not $hasActiveJin -and (Test-Path $archiveMonkPath)) {
     $monkJson = Get-Content -Path $archiveMonkPath -Raw -Encoding UTF8 | ConvertFrom-Json
     $characters += [ordered]@{
         id = "jin_monk_lv1_archive"
