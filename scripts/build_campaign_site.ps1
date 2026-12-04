@@ -1,5 +1,5 @@
 # scripts/build_campaign_site.ps1
-# Compiles Markdown campaign logs, YAML frontmatter, and Character JSON sheets
+# Compiles campaign Markdown, character sheets, and player_rules_2024.json
 # into a self-contained static data bundle: site/data/campaign_data.js
 # Usage:
 #   powershell -ExecutionPolicy Bypass -File scripts\build_campaign_site.ps1
@@ -201,6 +201,11 @@ $questSections = Get-H2Sections $questDoc.body
 $worldDoc = Parse-MarkdownDoc (Join-Path $CampaignDir "world_atlas_lore_npc_directory.md")
 $worldSections = Get-H2Sections $worldDoc.body
 $atlasSubs = Get-H3Sections $worldSections["World Atlas & Landmarks"]
+$playerRulesPath = Join-Path $CampaignDir "player_rules_2024.json"
+if (-not (Test-Path $playerRulesPath)) {
+    throw "Player rules reference not found: $playerRulesPath"
+}
+$playerRules = Get-Content -Path $playerRulesPath -Raw -Encoding UTF8 | ConvertFrom-Json
 
 # 5. Load Character JSON Sheets
 $characters = @()
@@ -256,10 +261,11 @@ $payload = [ordered]@{
     world = [ordered]@{
         meta = $worldDoc.meta
         regional_lore = (Parse-BulletList $worldSections["Regional Lore & Game Mechanics"])
-        shadowdale_landmarks = (Parse-BulletList $atlasSubs["Shadowdale *(Current Hub)*"])
-        regional_locations = (Parse-BulletList $atlasSubs["Regional & Hidden Locations"])
+        shadowdale_landmarks = (Parse-MarkdownTable $atlasSubs["Shadowdale *(Current Hub)*"])
+        regional_locations = (Parse-MarkdownTable $atlasSubs["Regional & Hidden Locations"])
         npcs = (Parse-MarkdownTable $worldSections["Contacts & NPC Directory"])
     }
+    player_rules = @($playerRules)
     sheets = $characters
     references = [ordered]@{
         owl_familiar = [ordered]@{
