@@ -14,7 +14,6 @@
     worldStatus: "all",
     worldArea: "all",
     worldSearch: "",
-    rulesCategory: "all",
     rulesSearch: ""
   };
 
@@ -636,22 +635,53 @@
     }
   }
 
+  function renderRuleTable(rule) {
+    const headers = Array.isArray(rule.tableHeaders) ? rule.tableHeaders : [];
+    const rows = Array.isArray(rule.tableRows) ? rule.tableRows : [];
+    if (!headers.length || !rows.length) return "";
+    return `
+      <div class="rules-table-wrap">
+        <table class="rules-table">
+          <caption>${escapeHtml(rule.tableTitle || rule.title)}</caption>
+          <thead><tr>${headers.map((header) => `<th scope="col">${escapeHtml(header)}</th>`).join("")}</tr></thead>
+          <tbody>${rows.map((row) => `<tr>${headers.map((header, index) => `<td data-label="${escapeHtml(header)}">${formatMd(row[index] || "")}</td>`).join("")}</tr>`).join("")}</tbody>
+        </table>
+      </div>
+    `;
+  }
+
   function renderPlayerRules() {
     const el = document.getElementById("tab-rules");
     const rules = data.player_rules || [];
     const categories = [...new Set(rules.map((rule) => rule.category).filter(Boolean))];
+    const searchTerm = state.rulesSearch.trim().toLowerCase();
     const filteredRules = rules.filter((rule) => {
-      const content = Object.values(rule).join(" ").toLowerCase();
-      return (state.rulesCategory === "all" || rule.category === state.rulesCategory) &&
-        (!state.rulesSearch || content.includes(state.rulesSearch.toLowerCase()));
+      const content = [
+        rule.category,
+        rule.title,
+        rule.summary,
+        ...(Array.isArray(rule.details) ? rule.details : []),
+        rule.example,
+        rule.tip,
+        rule.reference,
+        rule.editionNote,
+        rule.tableTitle,
+        ...(Array.isArray(rule.tableHeaders) ? rule.tableHeaders : []),
+        ...((Array.isArray(rule.tableRows) ? rule.tableRows : []).reduce((cells, row) => cells.concat(row), []))
+      ].join(" ").toLowerCase();
+      return !searchTerm || content.includes(searchTerm);
     });
+    const groupedRules = categories.map((category) => ({
+      category,
+      rules: filteredRules.filter((rule) => rule.category === category)
+    })).filter((group) => group.rules.length);
 
     el.innerHTML = `
       <div class="stack-md">
         <div class="section-head" style="margin-bottom:0;">
           <div>
             <h2 class="section-title">Player Rules Quick Reference</h2>
-            <p class="section-sub">A table-side reminder for the 2024 rules: actions, travel, hiding, rests, and common edge cases.</p>
+            <p class="section-sub">A table-side reminder for 2024 actions, conditions, hazards, travel, rests, and combat rules.</p>
           </div>
         </div>
         <div class="rules-notice">
@@ -666,32 +696,38 @@
         <div class="card">
           <div class="rules-toolbar">
             <label class="atlas-search-label" for="rules-search-input">Find a rule</label>
-            <input id="rules-search-input" class="search-input" type="search" placeholder="Search actions, travel, items..." value="${escapeHtml(state.rulesSearch)}" />
-            <div class="pill-group" aria-label="Rule category">
-              <button class="filter-pill ${state.rulesCategory === "all" ? "active" : ""}" data-rules-category="all">All</button>
-              ${categories.map((category) => `<button class="filter-pill ${state.rulesCategory === category ? "active" : ""}" data-rules-category="${escapeHtml(category)}">${escapeHtml(category)}</button>`).join("")}
+            <input id="rules-search-input" class="search-input" type="search" placeholder="Search actions, conditions, travel, spells..." value="${escapeHtml(state.rulesSearch)}" />
+          </div>
+          ${filteredRules.some((rule) => Array.isArray(rule.tableRows)) ? `
+            <div class="rules-quick-tables">
+              ${filteredRules.filter((rule) => Array.isArray(rule.tableRows)).map(renderRuleTable).join("")}
             </div>
-          </div>
+          ` : ""}
           <p class="atlas-result-count" aria-live="polite">Showing ${filteredRules.length} of ${rules.length} rules</p>
-          <div class="rules-grid">
-            ${filteredRules.length ? filteredRules.map((rule) => `<article class="rule-card">
-              <div class="rule-card-heading">
-                <span class="badge badge-arcane">${escapeHtml(rule.category)}</span>
-                <h3>${escapeHtml(rule.title)}</h3>
+          ${groupedRules.length ? groupedRules.map((group, groupIndex) => `
+            <section class="rule-category" aria-labelledby="rule-category-${groupIndex}">
+              <h3 id="rule-category-${groupIndex}" class="rule-category-title">${escapeHtml(group.category)}</h3>
+              <div class="rules-grid">
+                ${group.rules.map((rule) => `
+                  <button class="rule-card rule-card-button" type="button" data-rule-index="${rules.indexOf(rule)}" aria-label="Read details: ${escapeHtml(rule.title)}">
+                    <span class="rule-card-heading">
+                      <span class="badge badge-arcane">${escapeHtml(rule.category)}</span>
+                      <span class="rule-card-title">${escapeHtml(rule.title)}</span>
+                    </span>
+                    <span class="rule-card-summary">${formatMd(rule.summary)}</span>
+                    <span class="rule-open-hint">Open rule details <span aria-hidden="true">&rarr;</span></span>
+                  </button>
+                `).join("")}
               </div>
-              <p>${escapeHtml(rule.summary)}</p>
-              ${rule.tip ? `<p class="rule-tip"><strong>At the table:</strong> ${escapeHtml(rule.tip)}</p>` : ""}
-              <small>${escapeHtml(rule.reference || "2024 rules reference")}</small>
-            </article>`).join("") : '<p class="empty-state">No rules match that search. Try another word or category.</p>'}
-          </div>
+            </section>
+          `).join("") : '<p class="empty-state">No rules match that search. Try another word.</p>'}
         </div>
       </div>
     `;
 
-    el.querySelectorAll("[data-rules-category]").forEach((button) => {
+    el.querySelectorAll("[data-rule-index]").forEach((button) => {
       button.addEventListener("click", () => {
-        state.rulesCategory = button.dataset.rulesCategory;
-        renderPlayerRules();
+        openRulesDetail(rules[Number(button.dataset.ruleIndex)], button);
       });
     });
     const searchInput = document.getElementById("rules-search-input");
@@ -702,6 +738,96 @@
       const refreshed = document.getElementById("rules-search-input");
       refreshed.focus();
       refreshed.setSelectionRange(position, position);
+    });
+  }
+
+  let rulesModalReturnFocus = null;
+
+  function openRulesDetail(rule, trigger) {
+    if (!rule) return;
+    const modal = document.getElementById("rules-detail-modal");
+    const details = Array.isArray(rule.details) ? rule.details : [];
+    document.getElementById("rules-detail-title").textContent = rule.title || "Rule details";
+    document.getElementById("rules-detail-category").textContent = rule.category || "2024 Rules";
+    document.getElementById("rules-detail-body").innerHTML = `
+      <p class="rules-detail-summary">${formatMd(rule.summary || "")}</p>
+      ${details.length ? `
+        <section class="rules-detail-section" aria-labelledby="rules-how-heading">
+          <h3 id="rules-how-heading">How it works</h3>
+          <ul>${details.map((detail) => `<li>${formatMd(detail)}</li>`).join("")}</ul>
+        </section>
+      ` : ""}
+      ${rule.tableRows ? renderRuleTable(rule) : ""}
+      ${rule.editionNote ? `
+        <aside class="rules-edition-note">
+          <strong>2024 vs. 2014</strong>
+          <p>${formatMd(rule.editionNote)}</p>
+        </aside>
+      ` : ""}
+      ${rule.example ? `
+        <section class="rules-detail-example" aria-labelledby="rules-example-heading">
+          <h3 id="rules-example-heading">At the table</h3>
+          <p>${formatMd(rule.example)}</p>
+        </section>
+      ` : ""}
+      ${rule.tip ? `
+        <section class="rules-detail-tip" aria-labelledby="rules-tip-heading">
+          <h3 id="rules-tip-heading">Practical reminder</h3>
+          <p>${formatMd(rule.tip)}</p>
+        </section>
+      ` : ""}
+      <p class="rules-detail-reference"><strong>Reference:</strong> ${escapeHtml(rule.reference || "2024 rules reference")}</p>
+    `;
+    rulesModalReturnFocus = trigger;
+    modal.classList.remove("hidden");
+    document.body.classList.add("modal-open");
+    document.getElementById("rules-detail-close").focus();
+  }
+
+  function closeRulesDetail() {
+    const modal = document.getElementById("rules-detail-modal");
+    if (modal.classList.contains("hidden")) return;
+    modal.classList.add("hidden");
+    if (!document.querySelector(".modal-backdrop:not(.hidden)")) {
+      document.body.classList.remove("modal-open");
+    }
+    if (rulesModalReturnFocus && rulesModalReturnFocus.isConnected) {
+      rulesModalReturnFocus.focus();
+    }
+    rulesModalReturnFocus = null;
+  }
+
+  function bindRulesModal() {
+    const modal = document.getElementById("rules-detail-modal");
+    document.getElementById("rules-detail-close").addEventListener("click", closeRulesDetail);
+    modal.addEventListener("click", (event) => {
+      if (event.target === modal) closeRulesDetail();
+    });
+    modal.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        event.stopPropagation();
+        closeRulesDetail();
+        return;
+      }
+      if (event.key !== "Tab") return;
+      const focusable = [...modal.querySelectorAll('button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])')];
+      if (!focusable.length) {
+        event.preventDefault();
+        modal.focus();
+        return;
+      }
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !modal.classList.contains("hidden")) closeRulesDetail();
     });
   }
 
@@ -903,21 +1029,25 @@
     const modal = document.getElementById("sheet-modal");
     const closeBtn = document.getElementById("modal-close-btn");
     const closeModal = () => {
+      if (modal.classList.contains("hidden")) return;
       modal.classList.add("hidden");
-      document.body.classList.remove("modal-open");
+      if (!document.querySelector(".modal-backdrop:not(.hidden)")) {
+        document.body.classList.remove("modal-open");
+      }
     };
     closeBtn.addEventListener("click", closeModal);
     modal.addEventListener("click", (e) => {
       if (e.target === modal) closeModal();
     });
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closeModal();
+      if (e.key === "Escape" && !modal.classList.contains("hidden")) closeModal();
     });
   }
 
   initHeader();
   bindNav();
   bindModal();
+  bindRulesModal();
   renderDispatch();
   renderChronicle();
   renderParty();
