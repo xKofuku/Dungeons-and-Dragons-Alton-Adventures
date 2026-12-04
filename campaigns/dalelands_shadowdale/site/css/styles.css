@@ -719,6 +719,10 @@ table.data-table td strong {
   display: none;
 }
 
+body.modal-open {
+  overflow: hidden;
+}
+
 .modal-panel {
   background: var(--bg-surface);
   border: 1px solid var(--border-gold);
@@ -777,6 +781,71 @@ table.data-table td strong {
   gap: 20px;
 }
 
+.sheet-section {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.sheet-section-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.sheet-section-heading h3 {
+  margin: 0;
+  color: var(--gold-bright);
+  font-family: var(--font-display);
+  font-size: 1rem;
+}
+
+.sheet-section-heading > span {
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  text-align: right;
+}
+
+.sheet-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.sheet-stat {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  padding: 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--bg-card);
+}
+
+.sheet-stat > span,
+.detail-label {
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.sheet-stat > strong {
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+}
+
+.sheet-stat > small {
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+}
+
 .ability-grid {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -815,6 +884,166 @@ table.data-table td strong {
   color: var(--text-secondary);
 }
 
+.save-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  margin-top: 8px;
+  color: var(--text-secondary);
+  font-size: 0.72rem;
+}
+
+.save-line strong {
+  color: var(--text-primary);
+}
+
+.proficiency-label {
+  color: var(--text-muted);
+  font-size: 0.68rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.proficiency-label.is-proficient {
+  color: var(--gold-bright);
+}
+
+.proficiency-label.is-expert {
+  color: var(--arcane);
+}
+
+.weapon-grid,
+.spell-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.weapon-card,
+.spell-card {
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--bg-card);
+}
+
+.weapon-card-head,
+.spell-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.weapon-card h4,
+.spell-card h4 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 0.95rem;
+}
+
+.weapon-attack {
+  color: var(--gold-bright);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.weapon-attack span {
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  font-weight: 400;
+}
+
+.bonus-equation,
+.bonus-explanation,
+.weapon-notes {
+  margin: 8px 0 0;
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+}
+
+.bonus-equation {
+  color: var(--gold-bright);
+}
+
+.bonus-equation span {
+  color: var(--text-muted);
+}
+
+.weapon-damage {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.spell-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin-top: 8px;
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+}
+
+.spell-card > p {
+  margin: 8px 0 0;
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+}
+
+.spell-card .md-bold {
+  color: var(--text-primary);
+}
+
+.sheet-detail-grid {
+  display: grid;
+  gap: 10px;
+}
+
+.sheet-accordion {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+}
+
+.sheet-accordion > summary {
+  padding: 12px 14px;
+  color: var(--gold-bright);
+  cursor: pointer;
+  font-weight: 600;
+  list-style-position: inside;
+}
+
+.sheet-accordion[open] > summary {
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.sheet-accordion > .pre-block,
+.sheet-detail-content {
+  margin: 12px;
+}
+
+.sheet-detail-content h4 {
+  margin: 12px 0 6px;
+  color: var(--text-primary);
+  font-size: 0.85rem;
+}
+
+.sheet-detail-content h4:first-child {
+  margin-top: 0;
+}
+
+.sheet-detail-content h4 span {
+  color: var(--text-secondary);
+  font-weight: 400;
+}
+
 .skills-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -841,6 +1070,16 @@ table.data-table td strong {
   font-weight: 600;
 }
 
+.skill-row.expertise {
+  background: var(--arcane-soft);
+  color: var(--text-primary);
+}
+
+.skill-row .proficiency-label {
+  margin-left: auto;
+  padding-left: 8px;
+}
+
 .pre-block {
   white-space: pre-wrap;
   font-size: 0.84rem;
@@ -851,6 +1090,28 @@ table.data-table td strong {
   padding: 12px;
   margin: 0;
   font-family: var(--font-sans);
+}
+
+@media (max-width: 720px) {
+  .modal-backdrop { padding: 12px; }
+  .modal-panel { max-height: 94vh; }
+  .modal-header { padding: 14px 16px; }
+  .modal-body { padding: 16px; gap: 14px; }
+  .sheet-section { padding: 12px; }
+  .sheet-stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .weapon-grid, .spell-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 480px) {
+  .modal-header h2 { font-size: 1.1rem; }
+  .modal-subtitle { font-size: 0.75rem; }
+  .sheet-section-heading { align-items: flex-start; flex-direction: column; gap: 3px; }
+  .sheet-section-heading > span { text-align: left; }
+  .sheet-stats-grid { gap: 7px; }
+  .sheet-stat { padding: 9px; }
+  .sheet-stat > strong { font-size: 1.05rem; }
+  .ability-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .skills-grid { grid-template-columns: 1fr; gap: 5px; }
 }
 
 /* Inline formatted highlights */

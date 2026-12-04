@@ -59,14 +59,10 @@
     "BONUS/DC - WEAPON 1": "+3",
     "DAMAGE/TYPE - WEAPON 1": "1d8+1 / 1d10+1 B",
     "NOTES - WEAPON 1": "Martial melee (Protector). Versatile (1d10 two-handed).",
-    "NAME - WEAPON 2": "Sacred Flame (Cantrip)",
-    "BONUS/DC - WEAPON 2": "DC 13 Dex",
-    "DAMAGE/TYPE - WEAPON 2": "1d8 Radiant",
-    "NOTES - WEAPON 2": "60 ft range, Action. Target gains no benefit from Cover.",
-    "NAME - WEAPON 3": "Light Crossbow",
-    "BONUS/DC - WEAPON 3": "+2",
-    "DAMAGE/TYPE - WEAPON 3": "1d8 P",
-    "NOTES - WEAPON 3": "80/320 ft, Loading, Two-Handed (stow Shield to fire).",
+    "NAME - WEAPON 2": "Light Crossbow",
+    "BONUS/DC - WEAPON 2": "+2",
+    "DAMAGE/TYPE - WEAPON 2": "1d8 P",
+    "NOTES - WEAPON 2": "80/320 ft, Loading, Two-Handed (stow Shield to fire).",
     "SPELLCASTING ABILITY": "Wisdom",
     "SPELL SAVE DC": "13",
     "SPELL ATTACK BONUS": "+5",
@@ -148,6 +144,13 @@
     "EQUIPMENT": "Chain Mail (AC 16) & Shield (+2 AC) = AC 18\nWarhammer, Light Crossbow & Bolts\nHoly Symbol, Thieves' Tools\nRing: Adventurer's Ring (built-in torch & ability to create flame)\nTome: Personal copy of Natloom (Poison recipes: Death Dance, Prespra, Ulcron, Yellow Death)",
     "GP": "",
     "PERSONALITY": "Thorfin Bigcaulk\n- Dwarven Life Domain Cleric; sturdy frontline healer & protector in Chain Mail.\n- Lorekeeper who knows Myth Drannor's cyclical history; built strong rapport with Sunflower Shallain at Shallain Freehold.\n- Companions: Alton (Rogue), Jin (Monk), Azrael (Paladin)."
+  },
+  "website": {
+    "acBreakdown": "Chain Mail 16 + Shield 2.",
+    "weaponBreakdowns": [
+      {"ability": "STR", "damage": "1d8 one-handed or 1d10 two-handed + STR +1."},
+      {"ability": "DEX", "damage": "1d8 crossbow die + DEX +0."}
+    ]
   },
   "checkedBoxes": [
     "Check Box17",

@@ -610,6 +610,7 @@
 
     const f = sheet.data.fields || {};
     const checked = new Set(sheet.data.checkedBoxes || []);
+    const website = sheet.data.website || {};
     const modal = document.getElementById("sheet-modal");
     const titleEl = document.getElementById("modal-char-name");
     const metaEl = document.getElementById("modal-char-meta");
@@ -619,57 +620,99 @@
     titleEl.textContent = displayName;
     metaEl.textContent = `Level ${f.Level || "?"} ${f.Species || ""} ${f.Class || ""} (${f.Subclass || "No Subclass"}) • ${f.Background || ""} Background`;
 
+    const numericMod = (value) => {
+      const parsed = Number(String(value || "0").replace(/\s/g, ""));
+      return Number.isFinite(parsed) ? parsed : 0;
+    };
+    const signedMod = (value) => `${numericMod(value) >= 0 ? "+" : ""}${numericMod(value)}`;
+    const proficiency = f["PROF BONUS"] || "+2";
+    const abilityNames = {
+      STR: "Strength",
+      DEX: "Dexterity",
+      CON: "Constitution",
+      INT: "Intelligence",
+      WIS: "Wisdom",
+      CHA: "Charisma"
+    };
+
     const abilities = ["STR", "DEX", "CON", "INT", "WIS", "CHA"].map((ab) => {
       const saveVal = ab === "WIS" ? f["Text Field71"] : f[`${ab} SAVE`];
       const isSaveProf = checked.has(SAVE_CHECKS[ab]);
       return `
         <div class="ability-box">
-          <div class="ab-label">${ab}</div>
+          <div class="ab-label">${abilityNames[ab]}</div>
           <div class="ab-mod">${escapeHtml(f[`${ab} MOD`] || "+0")}</div>
           <div class="ab-score">Score ${escapeHtml(f[`${ab} SCORE`] || "10")}</div>
-          <div class="ab-score" style="margin-top:4px;color:${isSaveProf ? "var(--gold-bright)" : "var(--text-muted)"};">
-            Save ${escapeHtml(saveVal || "+0")}${isSaveProf ? " ★" : ""}
+          <div class="save-line">
+            <span>Save</span>
+            <strong>${escapeHtml(saveVal || "+0")}</strong>
+            <span class="proficiency-label ${isSaveProf ? "is-proficient" : ""}">${isSaveProf ? "Proficient" : "—"}</span>
           </div>
         </div>
       `;
     });
 
+    const weaponBreakdowns = website.weaponBreakdowns || [];
     const weapons = [1, 2, 3, 4]
       .filter((i) => f[`NAME - WEAPON ${i}`])
       .map(
-        (i) => `<tr>
-          <td><strong>${escapeHtml(f[`NAME - WEAPON ${i}`])}</strong></td>
-          <td>${escapeHtml(f[`BONUS/DC - WEAPON ${i}`] || "")}</td>
-          <td>${escapeHtml(f[`DAMAGE/TYPE - WEAPON ${i}`] || "")}</td>
-          <td>${escapeHtml(f[`NOTES - WEAPON ${i}`] || "")}</td>
-        </tr>`
+        (i) => {
+          const breakdown = weaponBreakdowns[i - 1] || {};
+          const ability = breakdown.ability;
+          const abilityMod = ability ? f[`${ability} MOD`] || "+0" : "";
+          const attackFormula = ability
+            ? `${ability} ${signedMod(abilityMod)} + proficiency ${signedMod(proficiency)}`
+            : "";
+          return `<article class="weapon-card">
+            <div class="weapon-card-head">
+              <h4>${escapeHtml(f[`NAME - WEAPON ${i}`])}</h4>
+              <span class="weapon-attack">${escapeHtml(f[`BONUS/DC - WEAPON ${i}`] || "")} <span>to hit</span></span>
+            </div>
+            ${attackFormula ? `<p class="bonus-equation">${escapeHtml(attackFormula)}</p>` : ""}
+            <div class="weapon-damage">
+              <span class="detail-label">Damage</span>
+              <strong>${escapeHtml(f[`DAMAGE/TYPE - WEAPON ${i}`] || "")}</strong>
+            </div>
+            ${breakdown.damage ? `<p class="bonus-explanation">${escapeHtml(breakdown.damage)}</p>` : ""}
+            ${f[`NOTES - WEAPON ${i}`] ? `<p class="weapon-notes">${formatMd(f[`NOTES - WEAPON ${i}`])}</p>` : ""}
+          </article>`;
+        }
       )
       .join("");
 
     const spellKeys = ["", ...Array.from({ length: 29 }, (_, i) => String(i))];
-    const slotParts = [`${escapeHtml(f["LVL1 TOTAL"] || "0")} Lv1 Slots`];
-    if (f["LVL2 TOTAL"] && f["LVL2 TOTAL"] !== "0") {
-      slotParts.push(`${escapeHtml(f["LVL2 TOTAL"])} Lv2 Slots`);
+    const slotParts = [];
+    for (let level = 1; level <= 9; level += 1) {
+      const total = f[`LVL${level} TOTAL`];
+      if (total && total !== "0") slotParts.push(`${escapeHtml(total)} Level ${level}`);
     }
     const spells = spellKeys
       .filter((k) => f[`SPELL NAME${k}`])
       .map(
-        (k) => `<tr>
-          <td><strong>${escapeHtml(f[`SPELL NAME${k}`])}</strong></td>
-          <td>${escapeHtml(f[`SPELL LEVEL${k}`] === "0" ? "Cantrip" : `Lv ${f[`SPELL LEVEL${k}`] || ""}`)}</td>
-          <td>${escapeHtml(f[`CASTING TIME${k}`] || "")}</td>
-          <td>${escapeHtml(f[`RANGE${k}`] || "")}</td>
-          <td>${escapeHtml(f[`SPELL NOTES${k}`] || "")}</td>
-        </tr>`
+        (k) => `<article class="spell-card">
+          <div class="spell-card-head">
+            <h4>${escapeHtml(f[`SPELL NAME${k}`])}</h4>
+            <span class="badge badge-arcane">${escapeHtml(f[`SPELL LEVEL${k}`] === "0" ? "Cantrip" : `Level ${f[`SPELL LEVEL${k}`] || ""}`)}</span>
+          </div>
+          <div class="spell-meta">
+            <span><strong>Cast:</strong> ${escapeHtml(f[`CASTING TIME${k}`] || "—")}</span>
+            <span><strong>Range:</strong> ${escapeHtml(f[`RANGE${k}`] || "—")}</span>
+          </div>
+          ${f[`SPELL NOTES${k}`] ? `<p>${formatMd(f[`SPELL NOTES${k}`])}</p>` : ""}
+        </article>`
       )
       .join("");
 
+    const expertise = new Set((website.expertise || []).map((skill) => String(skill).toUpperCase()));
     const skillsHtml = Object.keys(SKILL_CHECKS)
       .map((sk) => {
         const prof = checked.has(SKILL_CHECKS[sk]);
-        return `<div class="skill-row ${prof ? "proficient" : ""}">
-          <span>${prof ? "● " : ""}${escapeHtml(sk)}</span>
-          <span>${escapeHtml(f[sk] || "+0")}</span>
+        const expert = expertise.has(sk);
+        const rank = expert ? "Expertise" : prof ? "Proficient" : "—";
+        return `<div class="skill-row ${prof ? "proficient" : ""} ${expert ? "expertise" : ""}">
+          <span>${escapeHtml(sk)}</span>
+          <strong>${escapeHtml(f[sk] || "+0")}</strong>
+          <span class="proficiency-label ${prof ? "is-proficient" : ""} ${expert ? "is-expert" : ""}">${rank}</span>
         </div>`;
       })
       .join("");
@@ -679,58 +722,95 @@
            <div><strong>Note:</strong> ${escapeHtml(sheet.note || "Archived Level 1 sheet.")}</div>
          </div>`
       : "";
+    const spellAbility = f["SPELLCASTING ABILITY"];
+    const spellAbilityMod = numericMod(f["SPELLCASTING MOD"]);
+    const spellFormula = spellAbility
+      ? `<p class="bonus-equation">Save DC ${escapeHtml(f["SPELL SAVE DC"] || "—")} = 8 + proficiency ${signedMod(proficiency)} + ${escapeHtml(spellAbility)} ${signedMod(spellAbilityMod)} <span>•</span> Spell attack ${escapeHtml(f["SPELL ATTACK BONUS"] || "—")} = proficiency ${signedMod(proficiency)} + ${escapeHtml(spellAbility)} ${signedMod(spellAbilityMod)}</p>`
+      : "";
+    const initiativeHasAlert = /Alert/i.test(f.FEATS || "");
+    const initiativeFormula = `DEX ${signedMod(f["DEX MOD"])}${initiativeHasAlert ? ` + Alert ${signedMod(proficiency)}` : ""}`;
 
     bodyEl.innerHTML = `
       ${archiveNotice}
-      <div class="grid-4">
-        <div class="stat-card"><div class="stat-label">Armor Class</div><div class="stat-value">${escapeHtml(f["Armor Class"] || "10")}</div></div>
-        <div class="stat-card"><div class="stat-label">Max HP</div><div class="stat-value">${escapeHtml(f["Max HP"] || "10")}</div><div class="stat-hint">Hit Dice: ${escapeHtml(f["Max HD"] || "")}</div></div>
-        <div class="stat-card"><div class="stat-label">Initiative</div><div class="stat-value">${escapeHtml(f.init || "+0")}</div><div class="stat-hint">Speed: ${escapeHtml(f.SPEED || "30 ft")}</div></div>
-        <div class="stat-card"><div class="stat-label">Passive Perc.</div><div class="stat-value">${escapeHtml(f["PASSIVE PERCEPTION"] || "10")}</div><div class="stat-hint">Prof Bonus: ${escapeHtml(f["PROF BONUS"] || "+2")}</div></div>
-      </div>
+      <section class="sheet-section">
+        <div class="sheet-section-heading">
+          <h3>At a glance</h3>
+          <span>Proficiency bonus ${escapeHtml(proficiency)}</span>
+        </div>
+        <div class="sheet-stats-grid">
+          <div class="sheet-stat"><span>Armor Class</span><strong>${escapeHtml(f["Armor Class"] || "10")}</strong><small>${escapeHtml(website.acBreakdown || "")}</small></div>
+          <div class="sheet-stat"><span>Hit Points</span><strong>${escapeHtml(f["Current HP"] || "—")} / ${escapeHtml(f["Max HP"] || "—")}</strong><small>${f["Temp HP"] && f["Temp HP"] !== "0" ? `${escapeHtml(f["Temp HP"])} temporary HP • ` : ""}Hit Dice ${escapeHtml(f["Max HD"] || "—")}</small></div>
+          <div class="sheet-stat"><span>Initiative</span><strong>${escapeHtml(f.init || "+0")}</strong><small>${escapeHtml(initiativeFormula)}</small></div>
+          <div class="sheet-stat"><span>Speed</span><strong>${escapeHtml(f.SPEED || "30 ft")}</strong><small>${escapeHtml(f.SIZE || "Size not set")}</small></div>
+          <div class="sheet-stat"><span>Passive Perception</span><strong>${escapeHtml(f["PASSIVE PERCEPTION"] || "10")}</strong><small>Wisdom (Perception)</small></div>
+          <div class="sheet-stat"><span>Experience</span><strong>${escapeHtml(f["XP Points"] || "—")}</strong><small>${f.GP ? `${escapeHtml(f.GP)} GP carried` : "Gold not recorded"}</small></div>
+        </div>
+      </section>
 
-      <div class="ability-grid">${abilities.join("")}</div>
+      <section class="sheet-section">
+        <div class="sheet-section-heading">
+          <h3>Ability scores &amp; saving throws</h3>
+          <span>Ability modifier shown in gold</span>
+        </div>
+        <div class="ability-grid">${abilities.join("")}</div>
+      </section>
 
-      ${
-        weapons
-          ? `<div class="card"><h3 class="card-title">Weapons &amp; Masteries</h3><div class="table-wrap"><table class="data-table"><thead><tr><th>Weapon</th><th>Hit</th><th>Damage</th><th>Mastery / Notes</th></tr></thead><tbody>${weapons}</tbody></table></div></div>`
-          : ""
-      }
+      ${weapons ? `<section class="sheet-section"><div class="sheet-section-heading"><h3>Attacks &amp; weapons</h3><span>Attack bonuses show their source</span></div><div class="weapon-grid">${weapons}</div></section>` : ""}
 
       ${
         spells
-          ? `<div class="card"><h3 class="card-title">Spellcasting (${escapeHtml(f["SPELLCASTING ABILITY"] || "")} &bull; DC ${escapeHtml(f["SPELL SAVE DC"] || "")} &bull; Atk ${escapeHtml(f["SPELL ATTACK BONUS"] || "")} &bull; ${slotParts.join(" &bull; ")})</h3><div class="table-wrap"><table class="data-table"><thead><tr><th>Spell</th><th>Level</th><th>Time</th><th>Range</th><th>Effect</th></tr></thead><tbody>${spells}</tbody></table></div></div>`
+          ? `<section class="sheet-section"><div class="sheet-section-heading"><h3>Spellcasting</h3><span>${escapeHtml(spellAbility || "")}${slotParts.length ? ` • ${slotParts.join(" / ")} slots` : ""}</span></div>${spellFormula}<div class="spell-grid">${spells}</div></section>`
           : ""
       }
 
-      <div class="card">
-        <h3 class="card-title">Skills</h3>
+      <section class="sheet-section">
+        <div class="sheet-section-heading">
+          <h3>Skills</h3>
+          <span>Expertise is shown separately from proficiency</span>
+        </div>
         <div class="skills-grid">${skillsHtml}</div>
+      </section>
+
+      <div class="sheet-detail-grid">
+        <details class="sheet-accordion" open>
+          <summary>Class features</summary>
+          <pre class="pre-block">${escapeHtml((f["CLASS FEATURES 1"] || "") + "\n\n" + (f["CLASS FEATURES 2"] || ""))}</pre>
+        </details>
+        <details class="sheet-accordion" open>
+          <summary>Species traits &amp; feats</summary>
+          <pre class="pre-block">${escapeHtml((f["SPECIES TRAITS"] || "") + "\n\n" + (f.FEATS || ""))}</pre>
+        </details>
+        <details class="sheet-accordion">
+          <summary>Equipment, proficiencies &amp; languages</summary>
+          <div class="sheet-detail-content">
+            <h4>Equipment${f.GP ? ` <span>(${escapeHtml(f.GP)} GP)</span>` : ""}</h4>
+            <pre class="pre-block">${escapeHtml(f.EQUIPMENT || "")}</pre>
+            <h4>Proficiencies &amp; languages</h4>
+            <pre class="pre-block">Tools: ${escapeHtml(f["TOOL PROF"] || "")}\nWeapons/Armor: ${escapeHtml(f["WEAPON PROF"] || "")}\nLanguages: ${escapeHtml(f.LANGUAGES || "")}</pre>
+          </div>
+        </details>
+        ${f.PERSONALITY ? `<details class="sheet-accordion"><summary>Personality &amp; notes</summary><pre class="pre-block">${escapeHtml(f.PERSONALITY)}</pre></details>` : ""}
       </div>
 
-      <div class="grid-2">
-        <div class="card"><h3 class="card-title">Class Features</h3><pre class="pre-block">${escapeHtml((f["CLASS FEATURES 1"] || "") + "\n\n" + (f["CLASS FEATURES 2"] || ""))}</pre></div>
-        <div class="card"><h3 class="card-title">Species Traits &amp; Feats</h3><pre class="pre-block">${escapeHtml((f["SPECIES TRAITS"] || "") + "\n\n" + (f.FEATS || ""))}</pre></div>
-      </div>
-
-      <div class="grid-2">
-        <div class="card"><h3 class="card-title">Equipment${f.GP ? ` (${escapeHtml(f.GP)} GP)` : ""}</h3><pre class="pre-block">${escapeHtml(f.EQUIPMENT || "")}</pre></div>
-        <div class="card"><h3 class="card-title">Proficiencies &amp; Languages</h3><pre class="pre-block">Tools: ${escapeHtml(f["TOOL PROF"] || "")}\nWeapons/Armor: ${escapeHtml(f["WEAPON PROF"] || "")}\nLanguages: ${escapeHtml(f.LANGUAGES || "")}</pre></div>
-      </div>
     `;
 
     modal.classList.remove("hidden");
+    document.body.classList.add("modal-open");
   }
 
   function bindModal() {
     const modal = document.getElementById("sheet-modal");
     const closeBtn = document.getElementById("modal-close-btn");
-    closeBtn.addEventListener("click", () => modal.classList.add("hidden"));
+    const closeModal = () => {
+      modal.classList.add("hidden");
+      document.body.classList.remove("modal-open");
+    };
+    closeBtn.addEventListener("click", closeModal);
     modal.addEventListener("click", (e) => {
-      if (e.target === modal) modal.classList.add("hidden");
+      if (e.target === modal) closeModal();
     });
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") modal.classList.add("hidden");
+      if (e.key === "Escape") closeModal();
     });
   }
 

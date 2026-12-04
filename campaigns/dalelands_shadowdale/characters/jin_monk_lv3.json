@@ -61,22 +61,30 @@
     "NOTES - WEAPON 1": "Monk Weapon (Dex). Versatile (1d8 two-handed). Bludgeoning.",
     "NAME - WEAPON 2": "Unarmed Strike (Fists/Kicks)",
     "BONUS/DC - WEAPON 2": "+5",
-    "DAMAGE/TYPE - WEAPON 2": "1d6 + 3 B / Force",
-    "NOTES - WEAPON 2": "Martial Arts. Free Bonus Action strike (or 2 via Flurry). Open Hand Technique!",
+    "DAMAGE/TYPE - WEAPON 2": "1d6 + 3 B",
+    "NOTES - WEAPON 2": "Level 3 unarmed damage is Bludgeoning; Force damage becomes available at Monk 6. Bonus Action strike requires Martial Arts conditions; Flurry costs 1 Focus Point.",
     "NAME - WEAPON 3": "Darts x5 / Daggers x2",
     "BONUS/DC - WEAPON 3": "+5",
-    "DAMAGE/TYPE - WEAPON 3": "1d4 + 3 P",
-    "NOTES - WEAPON 3": "Thrown (20/60 ft), Finesse. Simple Ranged / Light Melee.",
-    "CLASS FEATURES 1": "Martial Arts (1d6):\n- Use Dex for attack, damage, and Grapple/Shove DC (DC 13 = 8 + PB + Dex).\n- Bonus Action: Free Unarmed Strike (1d6 + 3 Bludgeoning or Force).\n\nUnarmored Defense & Movement:\n- AC 15 (10 + 3 Dex + 2 Wis). Speed: 40 ft (+10 ft).\n\nMonk's Focus (3 Focus Points / Short or Long Rest):\n- Flurry of Blows (1 FP): Bonus Action for 2 Unarmed Strikes.\n- Patient Defense: Bonus Action Disengage (free), or 1 FP for Disengage + Dodge.\n- Step of the Wind: Bonus Action Dash (free), or 1 FP for Dash + Disengage + 2x jump.",
+    "DAMAGE/TYPE - WEAPON 3": "Darts 1d4+3 P / Daggers 1d6+3 P",
+    "NOTES - WEAPON 3": "DEX attacks. Darts use their normal die; as Monk weapons, daggers can use the Level 3 Martial Arts die while its conditions are met.",
+    "CLASS FEATURES 1": "Martial Arts (1d6):\n- Use Dex for attack, damage, and Grapple/Shove DC (DC 13 = 8 + PB + Dex).\n- Bonus Action: Make an Unarmed Strike (1d6 + 3 Bludgeoning) when Martial Arts conditions are met. Force damage is available at Monk 6.\n\nUnarmored Defense & Movement:\n- AC 15 (10 + 3 Dex + 2 Wis). Speed: 40 ft (+10 ft).\n\nMonk's Focus (3 Focus Points / Short or Long Rest):\n- Flurry of Blows (1 FP): Bonus Action for 2 Unarmed Strikes.\n- Patient Defense: Bonus Action Disengage (free), or 1 FP for Disengage + Dodge.\n- Step of the Wind: Bonus Action Dash (free), or 1 FP for Dash + Disengage + 2x jump.",
     "CLASS FEATURES 2": "Warrior of the Open Hand (Lv 3):\n- Open Hand Technique (Save DC 12 = 8 + PB + Wis): On Flurry of Blows hit, impose:\n  * Addle: Target cannot make Opportunity Attacks until start of its next turn.\n  * Push: Str save DC 12 or pushed up to 15 ft away.\n  * Topple: Dex save DC 12 or knocked Prone.\n\nDeflect Attacks (Lv 3, Reaction):\nReduce Bludgeoning, Piercing, or Slashing hit damage by 1d10 + 6 (Dex + Monk Lv). If reduced to 0, spend 1 FP to redirect 2d6 + 3 dmg (Dex save DC 12).\n\nUncanny Metabolism (Lv 2, 1/Long Rest):\nOn Initiative roll, regain all Focus Points & heal 1d6 + 3 HP.",
-    "SPECIES TRAITS": "Human Traits (2024 PHB):\n- Resourceful: Gain Heroic Inspiration after every Long Rest (reroll any d20).\n- Skillful: Extra skill proficiency (Perception).\n- Versatile: Extra Origin Feat (Alert).",
-    "FEATS": "1. Lucky (Wayfarer Origin Feat):\n- 2 Luck Points per Long Rest.\n- Spend 1 Luck Point to gain Advantage on an attack, ability check, or save, or give Disadvantage to an enemy attacking you.\n\n2. Alert (Human Origin Feat):\n- +PB (+2) to Initiative rolls (+5 total).\n- Swap initiative with a willing ally when combat starts.\n- Cannot be surprised.",
+    "SPECIES TRAITS": "Human Traits (2024 PHB):\n- Resourceful: Gain Heroic Inspiration after every Long Rest; this lets you reroll a die.\n- Skillful: Extra skill proficiency (Perception).\n- Versatile: Extra Origin Feat (Alert).",
+    "FEATS": "1. Lucky (Wayfarer Background Origin Feat):\n- 2 Luck Points at Proficiency Bonus +2; regain them on a Long Rest.\n- Spend 1 Luck Point for Advantage on a D20 Test or to impose Disadvantage on an attack roll against you.\n\n2. Alert (Human Versatile Origin Feat):\n- Add proficiency bonus (+2) to Initiative (+5 total).\n- Immediately after Initiative is rolled, swap with a willing ally who isn't Incapacitated.",
     "TOOL PROF": "Thieves' Tools (+5 check bonus), One Gaming Set (Dice)",
     "WEAPON PROF": "Simple Weapons, Martial Weapons with Light property",
     "LANGUAGES": "Common, Common Sign Language",
     "EQUIPMENT": "Quarterstaff (Versatile 1d8)\n5 Darts, 2 Daggers\nThieves' Tools\nExplorer's Pack (backpack, bedroll, mess kit, tinderbox, 10 torches, 10 days rations, waterskin, 50' hempen rope)\nOne Gaming Set (Dice), Common Clothes, Belt Pouch\nTome: Personal copy of Natloom (Poison recipes: Death Dance, Prespra, Ulcron, Yellow Death)",
     "GP": "",
     "PERSONALITY": "Jin\n- Swift and disciplined Warrior of the Open Hand.\n- Companions: Alton (Rogue), Thorfin (Cleric), Azrael (Paladin).\n- Active Quest: Find Myth Drannor for patron Fini (secrecy protocol); defend Shadowdale & investigate mentor libraries."
+  },
+  "website": {
+    "acBreakdown": "Unarmored Defense 10 + DEX +3 + WIS +2.",
+    "weaponBreakdowns": [
+      {"ability": "DEX", "damage": "1d6 one-handed or 1d8 two-handed + DEX +3."},
+      {"ability": "DEX", "damage": "1d6 Martial Arts die + DEX +3; Bludgeoning at Monk 3."},
+      {"ability": "DEX", "damage": "Darts: 1d4 + DEX +3. Daggers: 1d6 Martial Arts die + DEX +3 when eligible."}
+    ]
   },
   "checkedBoxes": [
     "Check Box18",
